@@ -223,18 +223,34 @@
   };
 
   if (filterTabs.length > 0) {
-    filterTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const category = tab.dataset.filter;
-        filterTabs.forEach((item) => {
-          item.setAttribute("aria-selected", String(item.dataset.filter === category));
-        });
+    const activateTab = (tab) => {
+      const category = tab.dataset.filter;
+      filterTabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.setAttribute("tabindex", selected ? "0" : "-1");
+      });
 
-        filterItems.forEach((el) => {
-          const cats = (el.dataset.category || "").split(/\s+/);
-          el.hidden = category !== "all" && !cats.includes(category);
-        });
-        positionFilterIndicator();
+      filterItems.forEach((el) => {
+        const cats = (el.dataset.category || "").split(/\s+/);
+        el.hidden = category !== "all" && !cats.includes(category);
+      });
+      positionFilterIndicator();
+    };
+
+    filterTabs.forEach((tab, idx) => {
+      tab.setAttribute("tabindex", tab.getAttribute("aria-selected") === "true" ? "0" : "-1");
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let next = idx;
+        if (event.key === "ArrowRight") next = (idx + 1) % filterTabs.length;
+        else if (event.key === "ArrowLeft") next = (idx - 1 + filterTabs.length) % filterTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = filterTabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(filterTabs[next]);
+        filterTabs[next].focus();
       });
     });
 
@@ -537,7 +553,7 @@
   }
 
   /* Gentle scroll reveal */
-  const revealTargets = document.querySelectorAll(".timeline-row, .info-item");
+  const revealTargets = document.querySelectorAll(".project-card, .timeline-row, .skill-card, .info-item");
   if (!reducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
