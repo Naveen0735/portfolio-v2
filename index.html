@@ -28,6 +28,7 @@
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-ambient" id="cursorAmbient" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
 
@@ -42,6 +43,7 @@
         <a href="#projects" data-nav-link="projects">Projects</a>
         <a href="#experience" data-nav-link="experience">Experience</a>
         <a href="#skills" data-nav-link="skills">Skills</a>
+        <a href="#education" data-nav-link="education">Education</a>
         <a href="#contact" data-nav-link="contact">Contact</a>
       </nav>
 
@@ -81,6 +83,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -88,6 +91,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div class="hero-masthead">
           <h1 class="hero-name" data-cursor="text">
@@ -96,12 +100,7 @@
           </h1>
         </div>
 
-        <div class="hero-content">
-          <div class="hero-portrait-stage" id="portraitStage" data-cursor="label" data-cursor-text="Hello">
-            <div class="portrait-halo" aria-hidden="true"></div>
-            <img src="assets/portrait.png" alt="Portrait of Matta Naveen" class="hero-portrait">
-          </div>
-
+        <div class="hero-lower">
           <div class="hero-details">
             <p class="hero-role">Multi-Cloud Infrastructure Analyst Trainee and Web Developer</p>
             <p class="hero-bio">
@@ -114,12 +113,31 @@
             </div>
 
             <div class="hero-socials" aria-label="Social profiles">
-              <a href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
-              <a href="https://www.linkedin.com/in/matta-naveen-4422a3262/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
-              <a href="https://twitter.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="social-link">X</a>
+              <a href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="label" data-cursor-text="Open">GitHub</a>
+              <a href="https://www.linkedin.com/in/matta-naveen-4422a3262/" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="label" data-cursor-text="Open">LinkedIn</a>
+              <a href="https://twitter.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="label" data-cursor-text="Open">X</a>
               <a href="mailto:kumarnaveen8901@gmail.com" class="social-link">Email</a>
             </div>
           </div>
+
+          <button
+            type="button"
+            class="hero-emblem interactive-surface tilt-card magnetic"
+            id="heroEmblem"
+            data-cursor="label"
+            data-cursor-text="Cycle"
+            aria-label="Cycle focus area highlight"
+          >
+            <span class="emblem-ring" aria-hidden="true"></span>
+            <span class="emblem-mark" aria-hidden="true">MN</span>
+            <span class="emblem-focus" id="emblemFocus">Multi-Cloud Infrastructure</span>
+            <span class="emblem-sub" id="emblemSub">VMware vSphere, Hyper-V, Windows Server, AWS</span>
+            <span class="emblem-dots" aria-hidden="true">
+              <span class="emblem-dot is-active"></span>
+              <span class="emblem-dot"></span>
+              <span class="emblem-dot"></span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -203,7 +221,7 @@
               <p>Responsive recreation of the YouTube landing page with sidebar navigation and multi-column video grid.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS, JavaScript</span>
-                <a href="https://youtube-clone-nine-liard.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://youtube-clone-nine-liard.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -217,7 +235,7 @@
               <p>Interactive browser game with randomized moves, instant results, score tracking, and a reset button.</p>
               <div class="card-footer">
                 <span class="project-stack">JavaScript, DOM, CSS</span>
-                <a href="https://naveen0735.github.io/rockpaperscissors/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://naveen0735.github.io/rockpaperscissors/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -231,7 +249,7 @@
               <p>Promotional page exploring clear section spacing, visual hierarchy, and smooth scroll entrances.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS, GSAP basics</span>
-                <a href="https://landing-page-orcin-rho.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://landing-page-orcin-rho.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -245,7 +263,7 @@
               <p>Clean browser calculator handling standard arithmetic operations with straightforward keypad spacing.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS, JavaScript</span>
-                <a href="https://calculator-pi-lilac.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://calculator-pi-lilac.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -259,7 +277,7 @@
               <p>Quick converter translating readings between Celsius, Fahrenheit, and Kelvin scales.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS, JavaScript</span>
-                <a href="https://temperature-calculator-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://temperature-calculator-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -273,7 +291,7 @@
               <p>Static login page replica practicing two-column layout alignment and clean form contrast.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS</span>
-                <a href="https://facebook-clone-main.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://facebook-clone-main.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -287,7 +305,7 @@
               <p>An earlier portfolio milestone built while learning static layout structure and GSAP motion.</p>
               <div class="card-footer">
                 <span class="project-stack">HTML, CSS, GSAP</span>
-                <a href="https://portfolio-drab-nine-86.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+                <a href="https://portfolio-drab-nine-86.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-cursor="label" data-cursor-text="Open">Live demo</a>
               </div>
             </div>
           </article>
@@ -351,40 +369,100 @@
     </section>
 
     <section class="skills" id="skills">
-      <div class="container skills-grid">
-        <div>
+      <div class="container">
+        <div class="section-head">
           <h2>Skills</h2>
-          <div class="skill-cards">
-            <div class="skill-card interactive-surface">
-              <h3>Infrastructure and cloud</h3>
-              <p>Windows Server 2022, Linux, VMware vSphere, Hyper-V, AWS, Azure, Networking, Active Directory, Storage and Backup, PowerShell.</p>
-            </div>
-            <div class="skill-card interactive-surface">
-              <h3>Programming and web</h3>
-              <p>Python, C, Java, JavaScript, HTML, CSS, React, MySQL, Oracle PL/SQL.</p>
-            </div>
-            <div class="skill-card interactive-surface">
-              <h3>Tools and operations</h3>
-              <p>Git, GitHub, Visual Studio Code, Excel, MS Word, ticketing systems.</p>
-            </div>
+          <div class="skill-tabs" role="tablist" aria-label="Filter skills">
+            <button type="button" role="tab" class="skill-tab" aria-selected="true" data-skill-filter="all">All skills</button>
+            <button type="button" role="tab" class="skill-tab" aria-selected="false" data-skill-filter="infra">Infrastructure & cloud</button>
+            <button type="button" role="tab" class="skill-tab" aria-selected="false" data-skill-filter="dev">Programming & web</button>
+            <button type="button" role="tab" class="skill-tab" aria-selected="false" data-skill-filter="tools">Tools & operations</button>
+            <span class="skill-indicator" id="skillIndicator" aria-hidden="true"></span>
           </div>
         </div>
 
-        <div>
-          <h2>Education</h2>
-          <div class="info-list">
-            <div class="info-item">
-              <p class="info-date">2021 to 2024</p>
-              <h3>Aditya Degree College, Andhra University</h3>
-              <p>B.Sc. in Computer Science (Statistics), Visakhapatnam.</p>
-              <p class="info-sub">Coursework: Computer Networks, Operating Systems, Database Management Systems, Programming Fundamentals.</p>
+        <div class="skill-showcase">
+          <div class="skill-group-panel interactive-surface" data-skill-group="infra">
+            <div class="skill-group-head">
+              <h3>Infrastructure and cloud</h3>
+              <span class="skill-count">10 skills</span>
             </div>
-            <div class="info-item">
-              <p class="info-date">2019 to 2021</p>
-              <h3>Narayana Junior College</h3>
-              <p>Intermediate in Maths, Physics, and Chemistry.</p>
-            </div>
+            <ul class="skill-highlights">
+              <li class="skill-chip">Windows Server 2022</li>
+              <li class="skill-chip">Linux</li>
+              <li class="skill-chip">VMware vSphere</li>
+              <li class="skill-chip">Hyper-V</li>
+              <li class="skill-chip">AWS</li>
+              <li class="skill-chip">Azure</li>
+              <li class="skill-chip">Networking</li>
+              <li class="skill-chip">Active Directory</li>
+              <li class="skill-chip">Storage and Backup</li>
+              <li class="skill-chip">PowerShell</li>
+            </ul>
           </div>
+
+          <div class="skill-group-panel interactive-surface" data-skill-group="dev">
+            <div class="skill-group-head">
+              <h3>Programming and web</h3>
+              <span class="skill-count">9 skills</span>
+            </div>
+            <ul class="skill-highlights">
+              <li class="skill-chip">Python</li>
+              <li class="skill-chip">C</li>
+              <li class="skill-chip">Java</li>
+              <li class="skill-chip">JavaScript</li>
+              <li class="skill-chip">HTML</li>
+              <li class="skill-chip">CSS</li>
+              <li class="skill-chip">React</li>
+              <li class="skill-chip">MySQL</li>
+              <li class="skill-chip">Oracle PL/SQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group-panel interactive-surface" data-skill-group="tools">
+            <div class="skill-group-head">
+              <h3>Tools and operations</h3>
+              <span class="skill-count">6 skills</span>
+            </div>
+            <ul class="skill-highlights">
+              <li class="skill-chip">Git</li>
+              <li class="skill-chip">GitHub</li>
+              <li class="skill-chip">Visual Studio Code</li>
+              <li class="skill-chip">Excel</li>
+              <li class="skill-chip">MS Word</li>
+              <li class="skill-chip">Ticketing systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="edu-grid">
+          <article class="edu-card interactive-surface tilt-card">
+            <p class="edu-period">2021 to 2024</p>
+            <h3>Aditya Degree College, Andhra University</h3>
+            <p class="edu-degree">B.Sc. in Computer Science (Statistics)</p>
+            <p class="edu-place">Visakhapatnam</p>
+            <div class="edu-coursework-wrap">
+              <p class="edu-coursework-label">Coursework</p>
+              <ul class="coursework-list">
+                <li>Computer Networks</li>
+                <li>Operating Systems</li>
+                <li>Database Management Systems</li>
+                <li>Programming Fundamentals</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="edu-card interactive-surface tilt-card">
+            <p class="edu-period">2019 to 2021</p>
+            <h3>Narayana Junior College</h3>
+            <p class="edu-degree">Intermediate</p>
+            <p class="edu-place">Maths, Physics, and Chemistry</p>
+          </article>
         </div>
       </div>
     </section>
@@ -402,11 +480,11 @@
               <button type="button" class="copy-email" data-copy="kumarnaveen8901@gmail.com" data-cursor="label" data-cursor-text="Copy">Copy email address</button>
             </div>
             <div class="profile-links">
-              <a href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/matta-naveen-4422a3262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://twitter.com/Naveen0735" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-              <a href="https://www.instagram.com/naveen.matta_69/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="https://linktr.ee/naveenmatta" target="_blank" rel="noopener noreferrer">Linktree</a>
+              <a href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer" data-cursor="label" data-cursor-text="Open">GitHub</a>
+              <a href="https://www.linkedin.com/in/matta-naveen-4422a3262/" target="_blank" rel="noopener noreferrer" data-cursor="label" data-cursor-text="Open">LinkedIn</a>
+              <a href="https://twitter.com/Naveen0735" target="_blank" rel="noopener noreferrer" data-cursor="label" data-cursor-text="Open">X / Twitter</a>
+              <a href="https://www.instagram.com/naveen.matta_69/" target="_blank" rel="noopener noreferrer" data-cursor="label" data-cursor-text="Open">Instagram</a>
+              <a href="https://linktr.ee/naveenmatta" target="_blank" rel="noopener noreferrer" data-cursor="label" data-cursor-text="Open">Linktree</a>
             </div>
           </div>
 

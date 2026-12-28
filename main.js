@@ -100,20 +100,58 @@
     });
   }
 
-  /* Reactive cursor, spotlight, portrait parallax, magnetic buttons, gentle card tilt */
+  /* Interactive hero focus emblem */
+  const heroEmblem = document.getElementById("heroEmblem");
+  const emblemFocus = document.getElementById("emblemFocus");
+  const emblemSub = document.getElementById("emblemSub");
+  const emblemDots = Array.from(document.querySelectorAll(".emblem-dot"));
+  const focusSlides = [
+    {
+      title: "Multi-Cloud Infrastructure",
+      sub: "VMware vSphere, Hyper-V, Windows Server, AWS",
+    },
+    {
+      title: "Web Development",
+      sub: "HTML, CSS, JavaScript, React fundamentals",
+    },
+    {
+      title: "Operations and Data",
+      sub: "Excel reporting, catalog quality, SLA support",
+    },
+  ];
+  let slideIdx = 0;
+
+  if (heroEmblem && emblemFocus && emblemSub) {
+    heroEmblem.addEventListener("click", () => {
+      slideIdx = (slideIdx + 1) % focusSlides.length;
+      emblemFocus.style.opacity = "0";
+      emblemSub.style.opacity = "0";
+      window.setTimeout(() => {
+        emblemFocus.textContent = focusSlides[slideIdx].title;
+        emblemSub.textContent = focusSlides[slideIdx].sub;
+        emblemFocus.style.opacity = "1";
+        emblemSub.style.opacity = "1";
+      }, 150);
+      emblemDots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === slideIdx));
+    });
+  }
+
+  /* Enhanced cursor glow, trailing ring, click ripple, magnetic pull, card tilt */
   if (finePointer && !reducedMotion) {
+    const ambient = document.getElementById("cursorAmbient");
     const dot = document.getElementById("cursorDot");
     const ring = document.getElementById("cursorRing");
     const label = document.getElementById("cursorLabel");
     const heroGlow = document.getElementById("heroGlow");
-    const portraitStage = document.getElementById("portraitStage");
 
-    if (dot && ring && label) {
+    if (ambient && dot && ring && label) {
       document.body.classList.add("has-custom-cursor");
-      let mx = -100;
-      let my = -100;
-      let rx = -100;
-      let ry = -100;
+      let mx = -200;
+      let my = -200;
+      let rx = -200;
+      let ry = -200;
+      let gx = -200;
+      let gy = -200;
 
       window.addEventListener(
         "pointermove",
@@ -128,27 +166,36 @@
             heroGlow.style.setProperty("--gx", `${xPct}%`);
             heroGlow.style.setProperty("--gy", `${yPct}%`);
           }
-
-          if (portraitStage) {
-            const rect = portraitStage.getBoundingClientRect();
-            const dx = Math.max(-1, Math.min(1, (mx - (rect.left + rect.width / 2)) / 360));
-            const dy = Math.max(-1, Math.min(1, (my - (rect.top + rect.height / 2)) / 360));
-            portraitStage.style.setProperty("--px", `${(dx * 12).toFixed(2)}px`);
-            portraitStage.style.setProperty("--py", `${(dy * 12).toFixed(2)}px`);
-          }
         },
         { passive: true }
       );
 
-      const animateRing = () => {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
+      const animateCursor = () => {
+        rx += (mx - rx) * 0.17;
+        ry += (my - ry) * 0.17;
+        gx += (mx - gx) * 0.08;
+        gy += (my - gy) * 0.08;
         ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
-        requestAnimationFrame(animateRing);
+        ambient.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
+        requestAnimationFrame(animateCursor);
       };
-      requestAnimationFrame(animateRing);
+      requestAnimationFrame(animateCursor);
 
-      const interactiveSelector = "a, button, [role='button'], input, textarea, [data-cursor]";
+      window.addEventListener("pointerdown", (event) => {
+        ring.classList.add("is-down");
+        const ripple = document.createElement("span");
+        ripple.className = "click-ripple";
+        ripple.style.left = `${event.clientX}px`;
+        ripple.style.top = `${event.clientY}px`;
+        document.body.appendChild(ripple);
+        window.setTimeout(() => ripple.remove(), 540);
+      });
+
+      window.addEventListener("pointerup", () => {
+        ring.classList.remove("is-down");
+      });
+
+      const interactiveSelector = "a, button, [role='button'], input, textarea, .skill-chip, [data-cursor]";
       document.addEventListener("pointerover", (event) => {
         const target = event.target.closest(interactiveSelector);
         if (!target) {
@@ -173,12 +220,12 @@
       });
     }
 
-    /* Magnetic pull on primary actions */
+    /* Magnetic pull */
     document.querySelectorAll(".magnetic").forEach((el) => {
       el.addEventListener("pointermove", (event) => {
         const rect = el.getBoundingClientRect();
-        const x = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
-        const y = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+        const x = (event.clientX - (rect.left + rect.width / 2)) * 0.16;
+        const y = (event.clientY - (rect.top + rect.height / 2)) * 0.2;
         el.style.transform = `translate3d(${Math.max(-6, Math.min(6, x)).toFixed(2)}px, ${Math.max(-5, Math.min(5, y)).toFixed(2)}px, 0)`;
       });
       el.addEventListener("pointerleave", () => {
@@ -186,7 +233,7 @@
       });
     });
 
-    /* Spotlight & subtle tilt on cards */
+    /* Spotlight & gentle tilt on cards */
     document.querySelectorAll(".interactive-surface").forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const rect = card.getBoundingClientRect();
@@ -196,8 +243,8 @@
         card.style.setProperty("--my", `${ly.toFixed(1)}px`);
 
         if (card.classList.contains("tilt-card")) {
-          const rx = ((ly / rect.height) - 0.5) * -5;
-          const ry = ((lx / rect.width) - 0.5) * 5;
+          const rx = (ly / rect.height - 0.5) * -5;
+          const ry = (lx / rect.width - 0.5) * 5;
           card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
           card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
         }
@@ -210,53 +257,69 @@
     });
   }
 
-  /* Project filters */
-  const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
-  const filterIndicator = document.getElementById("filterIndicator");
-  const filterItems = Array.from(document.querySelectorAll("[data-category]"));
+  /* Reusable keyboard-accessible underline tab helper */
+  const setupTabs = ({ tabSelector, indicatorId, itemSelector, dataAttr, itemAttr }) => {
+    const tabs = Array.from(document.querySelectorAll(tabSelector));
+    const indicator = document.getElementById(indicatorId);
+    const items = Array.from(document.querySelectorAll(itemSelector));
+    if (tabs.length === 0) return;
 
-  const positionFilterIndicator = () => {
-    const active = filterTabs.find((t) => t.getAttribute("aria-selected") === "true");
-    if (!active || !filterIndicator) return;
-    filterIndicator.style.width = `${active.offsetWidth}px`;
-    filterIndicator.style.transform = `translateX(${active.offsetLeft}px)`;
-  };
-
-  if (filterTabs.length > 0) {
-    const activateTab = (tab) => {
-      const category = tab.dataset.filter;
-      filterTabs.forEach((item) => {
-        const selected = item === tab;
-        item.setAttribute("aria-selected", String(selected));
-        item.setAttribute("tabindex", selected ? "0" : "-1");
-      });
-
-      filterItems.forEach((el) => {
-        const cats = (el.dataset.category || "").split(/\s+/);
-        el.hidden = category !== "all" && !cats.includes(category);
-      });
-      positionFilterIndicator();
+    const moveIndicator = () => {
+      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+      if (!active || !indicator) return;
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.transform = `translateX(${active.offsetLeft}px)`;
     };
 
-    filterTabs.forEach((tab, idx) => {
+    const activate = (tab) => {
+      const value = tab.dataset[dataAttr];
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      items.forEach((el) => {
+        const list = (el.dataset[itemAttr] || "").split(/\s+/);
+        el.hidden = value !== "all" && !list.includes(value);
+      });
+      moveIndicator();
+    };
+
+    tabs.forEach((tab, idx) => {
       tab.setAttribute("tabindex", tab.getAttribute("aria-selected") === "true" ? "0" : "-1");
-      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("click", () => activate(tab));
       tab.addEventListener("keydown", (event) => {
         let next = idx;
-        if (event.key === "ArrowRight") next = (idx + 1) % filterTabs.length;
-        else if (event.key === "ArrowLeft") next = (idx - 1 + filterTabs.length) % filterTabs.length;
+        if (event.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
         else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = filterTabs.length - 1;
+        else if (event.key === "End") next = tabs.length - 1;
         else return;
         event.preventDefault();
-        activateTab(filterTabs[next]);
-        filterTabs[next].focus();
+        activate(tabs[next]);
+        tabs[next].focus();
       });
     });
 
-    positionFilterIndicator();
-    window.addEventListener("resize", positionFilterIndicator);
-  }
+    moveIndicator();
+    window.addEventListener("resize", moveIndicator);
+  };
+
+  setupTabs({
+    tabSelector: ".filter-tab",
+    indicatorId: "filterIndicator",
+    itemSelector: "[data-category]",
+    dataAttr: "filter",
+    itemAttr: "category",
+  });
+
+  setupTabs({
+    tabSelector: ".skill-tab",
+    indicatorId: "skillIndicator",
+    itemSelector: "[data-skill-group]",
+    dataAttr: "skillFilter",
+    itemAttr: "skillGroup",
+  });
 
   /* Project details dialog with Prev / Next keyboard navigation */
   const projectOrder = [
@@ -553,7 +616,7 @@
   }
 
   /* Gentle scroll reveal */
-  const revealTargets = document.querySelectorAll(".project-card, .timeline-row, .skill-card, .info-item");
+  const revealTargets = document.querySelectorAll(".project-card, .timeline-row, .skill-group-panel, .edu-card");
   if (!reducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
@@ -565,7 +628,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     revealTargets.forEach((el) => observer.observe(el));
   }
