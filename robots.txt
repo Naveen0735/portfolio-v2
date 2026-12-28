@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://portflio-rf41.vercel.app/sitemap.xml
+Sitemap: https://portfolio-v2-theta-blush.vercel.app/sitemap.xml

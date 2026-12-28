@@ -85,14 +85,14 @@ async function runTests() {
 
   // 3. Accept trusted CORS origin without wildcard
   await check("Allows configured Origin without wildcard", async () => {
-    process.env.ALLOWED_ORIGINS = "https://portflio-rf41.vercel.app";
+    process.env.ALLOWED_ORIGINS = "https://portfolio-v2-theta-blush.vercel.app";
     const res = await invokeHandler({
       method: "OPTIONS",
-      headers: { origin: "https://portflio-rf41.vercel.app" },
+      headers: { origin: "https://portfolio-v2-theta-blush.vercel.app" },
       ip: "198.51.100.3",
     });
     assert.equal(res.status, 204);
-    assert.equal(res.headers["access-control-allow-origin"], "https://portflio-rf41.vercel.app");
+    assert.equal(res.headers["access-control-allow-origin"], "https://portfolio-v2-theta-blush.vercel.app");
     assert.notEqual(res.headers["access-control-allow-origin"], "*");
   });
 

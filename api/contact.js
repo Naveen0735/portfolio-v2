@@ -35,7 +35,7 @@ function getAllowedOrigins() {
     return [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`];
   }
 
-  return ["https://portflio-rf41.vercel.app"];
+  return ["https://portfolio-v2-theta-blush.vercel.app"];
 }
 
 function setSecurityHeaders(res) {

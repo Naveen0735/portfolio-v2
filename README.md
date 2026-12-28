@@ -19,7 +19,7 @@ Personal portfolio for **Matta Naveen** (Analyst Trainee in Multi-Cloud Infrastr
 1. Push this repository to GitHub (`.env` files are ignored by `.gitignore`).
 2. Import the repository into Vercel. No build command is needed; leave Output Directory empty.
 3. Optional — to enable live email delivery from the contact form, add these **server-side** environment variables in Vercel Project Settings → Environment Variables:
-   - `ALLOWED_ORIGINS=https://portflio-rf41.vercel.app` (replace with your actual Vercel URL if it changes)
+   - `ALLOWED_ORIGINS=https://portfolio-v2-theta-blush.vercel.app` (replace with your actual Vercel URL if it changes)
    - `RESEND_API_KEY=<your-resend-api-key>`
    - `RESEND_FROM_EMAIL=Portfolio <verified-sender@yourdomain.com>`
    - `CONTACT_TO_EMAIL=kumarnaveen8901@gmail.com`
