@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matta Naveen | Multi-Cloud Infrastructure & Web Developer</title>
-  <meta name="description" content="Portfolio of Matta Naveen, Analyst Trainee in Multi-Cloud Infrastructure at Cognizant and web developer based in Visakhapatnam and Chennai.">
+  <title>Matta Naveen | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Matta Naveen, Analyst Trainee in Multi-Cloud Infrastructure at Cognizant and web developer based in Visakhapatnam and Chennai.">
   <meta name="author" content="Matta Naveen">
-  <meta name="theme-color" content="#f3f4f1">
+  <meta name="theme-color" content="#fcfcfb">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Matta Naveen | Multi-Cloud Infrastructure & Web Developer">
-  <meta property="og:description" content="Multi-cloud infrastructure experience, web development projects, skills, and contact details for Matta Naveen.">
+  <meta property="og:description" content="Multi-cloud infrastructure experience, web projects, skills, and contact details for Matta Naveen.">
   <meta property="og:url" content="https://portflio-rf41.vercel.app/">
   <meta property="og:image" content="https://portflio-rf41.vercel.app/assets/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Matta Naveen | Multi-Cloud Infrastructure & Web Developer">
-  <meta name="twitter:description" content="Multi-cloud infrastructure experience, web development projects, skills, and contact details for Matta Naveen.">
+  <meta name="twitter:description" content="Multi-cloud infrastructure experience, web projects, skills, and contact details for Matta Naveen.">
   <meta name="twitter:image" content="https://portflio-rf41.vercel.app/assets/og-preview.jpg">
 
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="canonical" href="https://portflio-rf41.vercel.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,10 +30,11 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Matta Naveen home">Matta Naveen</a>
+      <a href="#top" class="brand" aria-label="Matta Naveen home">Naveen<span class="brand-dot">.</span></a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -53,7 +54,8 @@
     </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -62,212 +64,172 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="container hero-copy">
-        <h1 class="hero-title">
-          <span class="hero-line">Cloud systems</span>
-          <span class="hero-line hero-line-accent">
-            <span class="inline-prism" id="inlinePrism" aria-hidden="true">
-              <span class="prism-core"></span>
-            </span>
-            and web code
-          </span>
-        </h1>
-
-        <p class="hero-summary">
-          Matta Naveen is an Analyst Trainee in multi-cloud infrastructure at Cognizant building dependable virtualized systems and responsive web projects.
-        </p>
-
-        <div class="hero-action">
-          <a href="#work" class="btn-primary">Explore selected work</a>
-        </div>
-      </div>
-
-      <div class="stage-shell">
-        <div class="workbench" aria-label="Interactive discipline preview">
-          <div class="workbench-bar">
-            <div class="segmented" role="tablist" aria-label="Core areas">
-              <span class="segmented-thumb" id="disciplineThumb" aria-hidden="true"></span>
-              <button
-                type="button"
-                role="tab"
-                class="segmented-tab"
-                id="tab-cloud"
-                aria-selected="true"
-                aria-controls="disciplinePanel"
-                data-discipline="cloud"
-              >Multi-cloud</button>
-              <button
-                type="button"
-                role="tab"
-                class="segmented-tab"
-                id="tab-web"
-                aria-selected="false"
-                aria-controls="disciplinePanel"
-                data-discipline="web"
-              >Web development</button>
-              <button
-                type="button"
-                role="tab"
-                class="segmented-tab"
-                id="tab-ops"
-                aria-selected="false"
-                aria-controls="disciplinePanel"
-                data-discipline="ops"
-              >Data & support</button>
-            </div>
-            <p class="workbench-hint">Move across the canvas to inspect structure</p>
+      <div class="container hero-stage">
+        <div class="hero-intro">
+          <div class="hero-portrait-wrap">
+            <img src="assets/portrait.png" alt="Portrait of Matta Naveen" class="hero-portrait">
           </div>
 
-          <div class="workbench-body" id="disciplinePanel" role="tabpanel" aria-labelledby="tab-cloud">
-            <div class="canvas-wrap">
-              <canvas id="disciplineCanvas" width="960" height="440" aria-hidden="true"></canvas>
-            </div>
-            <div class="workbench-meta">
-              <div>
-                <h3 id="disciplineHeading">Virtualized infrastructure built reliably</h3>
-                <p id="disciplineDescription">
-                  Hands-on training across Windows Server 2022, Linux, VMware vSphere, Hyper-V, AWS, networking, storage, and automation scripts.
-                </p>
-              </div>
-              <dl class="meta-pairs" id="disciplineSpecs">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>VMware vSphere, Hyper-V, AWS, Active Directory, PowerShell</dd>
-                </div>
-                <div>
-                  <dt>Role</dt>
-                  <dd>Analyst Trainee, Cognizant Technology Solutions</dd>
-                </div>
-              </dl>
+          <h1 class="hero-name">Hi, I'm Matta Naveen.</h1>
+
+          <p class="hero-bio">
+            Analyst Trainee in multi-cloud infrastructure at Cognizant and web developer building clean, reliable websites and virtualized systems from Visakhapatnam and Chennai.
+          </p>
+
+          <div class="hero-links">
+            <a href="#contact" class="btn-primary">Get in touch</a>
+            <div class="hero-socials" aria-label="Social profiles">
+              <a href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/matta-naveen-4422a3262/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://twitter.com/Naveen0735" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="mailto:kumarnaveen8901@gmail.com">Email</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="work" id="work">
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <h2>About me</h2>
+        <div class="about-copy">
+          <p>
+            I graduated with a Bachelor of Science in Computer Science from Aditya Degree College, Andhra University in 2024, where I built a foundation in computer networks, operating systems, databases, and programming.
+          </p>
+          <p>
+            Today I work as an Analyst Trainee in Multi-Cloud Infrastructure at Cognizant in Chennai, training across Windows Server 2022, Linux, VMware vSphere, Hyper-V, AWS, storage, networking, and automation using Python and PowerShell. Before Cognizant, I worked in catalog quality operations for Amazon LMAQ at Teamware Solutions and customer email support at Concentrix.
+          </p>
+          <p>
+            Outside enterprise infrastructure, I enjoy building practical front-end web projects with HTML, CSS, and JavaScript, from responsive clones to interactive browser utilities.
+          </p>
+          <a class="text-action" href="mailto:kumarnaveen8901@gmail.com?subject=Resume%20Request%20for%20Matta%20Naveen">Request my resume PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
       <div class="container">
         <div class="section-head">
-          <h2>Selected work</h2>
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+          <h2>Projects</h2>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
             <button type="button" role="tab" class="filter-tab" aria-selected="true" data-filter="all">All</button>
-            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="cloud">Infrastructure</button>
-            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="interactive">Interactive</button>
-            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="layout">UI clones & pages</button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="cloud">Cloud lab</button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="web">Web apps</button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="ui">UI clones</button>
             <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
           </div>
         </div>
 
-        <div class="project-list" id="projectList">
-          <article class="project-row" data-category="cloud" data-project="cloud-lab">
-            <div class="project-media" data-open-project="cloud-lab" role="button" tabindex="0" aria-label="Open details for Multi Cloud Infrastructure Lab">
-              <img src="assets/cloud-lab.jpg" alt="Architectural model of matte obsidian server blocks and aluminum fins linked by cobalt fiber paths" loading="eager">
-            </div>
-            <div class="project-info">
-              <p class="project-meta">Infrastructure lab, VMware vSphere, Hyper-V and AWS</p>
-              <h3>Multi Cloud Infrastructure Lab</h3>
-              <p class="project-summary">
-                Configured virtual machines using VMware and Hyper-V alongside Windows Server 2022, Linux, networking, storage, and cloud service exercises.
-              </p>
-              <button type="button" class="text-action" data-open-project="cloud-lab">Inspect project</button>
-            </div>
-          </article>
+        <article class="featured-project" data-category="cloud" data-project="cloud-lab">
+          <div class="featured-media" data-open-project="cloud-lab" role="button" tabindex="0" aria-label="View details for Multi Cloud Infrastructure Lab">
+            <img src="assets/cloud-lab.jpg" alt="Architectural model of server blocks representing Multi Cloud Infrastructure Lab" loading="eager">
+          </div>
+          <div class="featured-copy">
+            <h3>Multi Cloud Infrastructure Lab</h3>
+            <p>
+              Hands-on lab configuring virtual machines in VMware vSphere and Hyper-V alongside Windows Server 2022, Linux, networking, storage, and AWS service exercises.
+            </p>
+            <p class="project-stack">VMware vSphere, Hyper-V, Windows Server 2022, Linux, AWS</p>
+            <button type="button" class="text-action" data-open-project="cloud-lab">Read details</button>
+          </div>
+        </article>
 
-          <article class="project-row project-row-reverse" data-category="layout" data-project="youtube-clone">
-            <div class="project-media" data-open-project="youtube-clone" role="button" tabindex="0" aria-label="Open details for YouTube Static Clone">
-              <img src="assets/youtube-clone.jpg" alt="Screenshot of YouTube Static Clone homepage grid with sidebar navigation and video thumbnails" loading="lazy">
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" data-category="ui" data-project="youtube-clone">
+            <div class="card-media" data-open-project="youtube-clone" role="button" tabindex="0" aria-label="View details for YouTube Static Clone">
+              <img src="assets/youtube-clone.jpg" alt="Screenshot of YouTube Static Clone homepage" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Web interface, HTML, CSS and JavaScript</p>
+            <div class="card-body">
               <h3>YouTube Static Clone</h3>
-              <p class="project-summary">
-                Recreated the YouTube desktop homepage with responsive video grids, top search header, sidebar navigation, and clean media card alignment.
-              </p>
-              <button type="button" class="text-action" data-open-project="youtube-clone">Inspect project</button>
+              <p>Responsive recreation of the YouTube landing page with sidebar navigation and multi-column video grid.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS, JavaScript</span>
+                <a href="https://youtube-clone-nine-liard.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row" data-category="interactive" data-project="rock-paper-scissors">
-            <div class="project-media" data-open-project="rock-paper-scissors" role="button" tabindex="0" aria-label="Open details for Rock Paper Scissors Game">
-              <img src="assets/rock-paper-scissors.jpg" alt="Screenshot of Rock Paper Scissors browser game showing move controls and live score counters" loading="lazy">
+          <article class="project-card" data-category="web" data-project="rock-paper-scissors">
+            <div class="card-media" data-open-project="rock-paper-scissors" role="button" tabindex="0" aria-label="View details for Rock Paper Scissors Game">
+              <img src="assets/rock-paper-scissors.jpg" alt="Screenshot of Rock Paper Scissors browser game" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Browser game, JavaScript DOM manipulation</p>
-              <h3>Rock Paper Scissors Game</h3>
-              <p class="project-summary">
-                Interactive browser game against a randomized computer opponent with instant round results, persistent win/loss/tie score tracking, and reset control.
-              </p>
-              <button type="button" class="text-action" data-open-project="rock-paper-scissors">Inspect project</button>
+            <div class="card-body">
+              <h3>Rock Paper Scissors</h3>
+              <p>Interactive browser game with randomized moves, instant results, score tracking, and a reset button.</p>
+              <div class="card-footer">
+                <span class="project-stack">JavaScript, DOM, CSS</span>
+                <a href="https://naveen0735.github.io/rockpaperscissors/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row project-row-reverse" data-category="layout" data-project="landing-page">
-            <div class="project-media" data-open-project="landing-page" role="button" tabindex="0" aria-label="Open details for Landing Page">
-              <img src="assets/landing-page.jpg" alt="Screenshot of Matta Naveen's Landing Page project" loading="lazy">
+          <article class="project-card" data-category="ui" data-project="landing-page">
+            <div class="card-media" data-open-project="landing-page" role="button" tabindex="0" aria-label="View details for Landing Page">
+              <img src="assets/landing-page.jpg" alt="Screenshot of Landing Page web project" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Front-end build, HTML and CSS</p>
+            <div class="card-body">
               <h3>Landing Page</h3>
-              <p class="project-summary">
-                A structured promotional landing page built to practice visual hierarchy, section pacing, and introductory entrance motion.
-              </p>
-              <button type="button" class="text-action" data-open-project="landing-page">Inspect project</button>
+              <p>Promotional page exploring clear section spacing, visual hierarchy, and smooth scroll entrances.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS, GSAP basics</span>
+                <a href="https://landing-page-orcin-rho.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row" data-category="interactive" data-project="calculator">
-            <div class="project-media" data-open-project="calculator" role="button" tabindex="0" aria-label="Open details for Calculator">
-              <img src="assets/calculator.jpg" alt="Screenshot of basic arithmetic calculator web app" loading="lazy">
+          <article class="project-card" data-category="web" data-project="calculator">
+            <div class="card-media" data-open-project="calculator" role="button" tabindex="0" aria-label="View details for Calculator">
+              <img src="assets/calculator.jpg" alt="Screenshot of Calculator web app" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Web utility, HTML, CSS and JavaScript</p>
+            <div class="card-body">
               <h3>Calculator</h3>
-              <p class="project-summary">
-                Compact browser calculator supporting everyday arithmetic operations, clean button spacing, and immediate display feedback.
-              </p>
-              <button type="button" class="text-action" data-open-project="calculator">Inspect project</button>
+              <p>Clean browser calculator handling standard arithmetic operations with straightforward keypad spacing.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS, JavaScript</span>
+                <a href="https://calculator-pi-lilac.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row project-row-reverse" data-category="interactive" data-project="temp-calculator">
-            <div class="project-media" data-open-project="temp-calculator" role="button" tabindex="0" aria-label="Open details for Temperature Calculator">
-              <img src="assets/temp-calculator.jpg" alt="Screenshot of Temperature Calculator degrees converter web app" loading="lazy">
+          <article class="project-card" data-category="web" data-project="temp-calculator">
+            <div class="card-media" data-open-project="temp-calculator" role="button" tabindex="0" aria-label="View details for Temperature Calculator">
+              <img src="assets/temp-calculator.jpg" alt="Screenshot of Temperature Calculator web app" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Web utility, HTML, CSS and JavaScript</p>
+            <div class="card-body">
               <h3>Temperature Calculator</h3>
-              <p class="project-summary">
-                Straightforward unit converter translating temperature values accurately across Celsius, Fahrenheit, and Kelvin scales.
-              </p>
-              <button type="button" class="text-action" data-open-project="temp-calculator">Inspect project</button>
+              <p>Quick converter translating readings between Celsius, Fahrenheit, and Kelvin scales.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS, JavaScript</span>
+                <a href="https://temperature-calculator-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row" data-category="layout" data-project="facebook-clone">
-            <div class="project-media" data-open-project="facebook-clone" role="button" tabindex="0" aria-label="Open details for Facebook Clone">
-              <img src="assets/facebook-clone.jpg" alt="Screenshot of Facebook login page clone interface" loading="lazy">
+          <article class="project-card" data-category="ui" data-project="facebook-clone">
+            <div class="card-media" data-open-project="facebook-clone" role="button" tabindex="0" aria-label="View details for Facebook Clone">
+              <img src="assets/facebook-clone.jpg" alt="Screenshot of Facebook login page clone" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Interface practice, HTML and CSS</p>
+            <div class="card-body">
               <h3>Facebook Clone</h3>
-              <p class="project-summary">
-                Static replica of the classic Facebook login screen exploring two-column alignment, form spacing, and crisp visual contrast.
-              </p>
-              <button type="button" class="text-action" data-open-project="facebook-clone">Inspect project</button>
+              <p>Static login page replica practicing two-column layout alignment and clean form contrast.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS</span>
+                <a href="https://facebook-clone-main.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-row project-row-reverse" data-category="layout" data-project="portfolio-v1">
-            <div class="project-media" data-open-project="portfolio-v1" role="button" tabindex="0" aria-label="Open details for Portfolio Page v1">
-              <img src="assets/portfolio-v1.jpg" alt="Screenshot of earlier personal portfolio page design" loading="lazy">
+          <article class="project-card" data-category="ui" data-project="portfolio-v1">
+            <div class="card-media" data-open-project="portfolio-v1" role="button" tabindex="0" aria-label="View details for Portfolio Page v1">
+              <img src="assets/portfolio-v1.jpg" alt="Screenshot of earlier personal portfolio page" loading="lazy">
             </div>
-            <div class="project-info">
-              <p class="project-meta">Archive build, HTML and CSS</p>
+            <div class="card-body">
               <h3>Portfolio Page v1</h3>
-              <p class="project-summary">
-                An earlier personal portfolio iteration documenting the progression from first static layouts to this structured rebuild.
-              </p>
-              <button type="button" class="text-action" data-open-project="portfolio-v1">Inspect project</button>
+              <p>An earlier portfolio milestone built while learning static layout structure and GSAP motion.</p>
+              <div class="card-footer">
+                <span class="project-stack">HTML, CSS, GSAP</span>
+                <a href="https://portfolio-drab-nine-86.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Live demo</a>
+              </div>
             </div>
           </article>
         </div>
@@ -275,56 +237,55 @@
     </section>
 
     <section class="experience" id="experience">
-      <div class="container experience-grid">
-        <div class="about-column">
-          <h2>About and experience</h2>
-          <div class="portrait-frame">
-            <img src="assets/portrait.png" alt="Portrait of Matta Naveen" loading="lazy">
-          </div>
-          <p class="about-text">
-            Computer Science graduate based across Visakhapatnam and Chennai, combining enterprise multi-cloud infrastructure training with practical front-end development and disciplined operations support.
-          </p>
-          <a class="text-action" href="mailto:kumarnaveen8901@gmail.com?subject=Resume%20Request%20for%20Matta%20Naveen">Request resume PDF</a>
-        </div>
-
-        <div class="experience-rows">
-          <article class="exp-item">
-            <div class="exp-head">
+      <div class="container">
+        <h2>Experience</h2>
+        <div class="timeline">
+          <article class="timeline-row">
+            <div class="timeline-when">
+              <p class="timeline-date">Feb. 2026 to Present</p>
+              <p class="timeline-loc">Chennai</p>
+            </div>
+            <div class="timeline-what">
               <h3>Cognizant Technology Solutions</h3>
-              <p class="exp-date">Feb. 2026 to Present</p>
+              <p class="timeline-role">Analyst Trainee, Multi Cloud Infrastructure</p>
+              <ul>
+                <li>Completed enterprise training in Windows Server 2022, Linux, Networking, Storage, and Backup technologies.</li>
+                <li>Gained hands-on experience with VMware vSphere, Hyper-V, and AWS services.</li>
+                <li>Developed scripting and automation fundamentals using Python and PowerShell.</li>
+              </ul>
             </div>
-            <p class="exp-role">Analyst Trainee, Multi Cloud Infrastructure · Chennai</p>
-            <ul class="exp-bullets">
-              <li>Completed enterprise training in Windows Server 2022, Linux, Networking, Storage, and Backup technologies.</li>
-              <li>Gained hands-on experience with VMware vSphere, Hyper-V, and AWS services.</li>
-              <li>Developed scripting and automation fundamentals using Python and PowerShell.</li>
-            </ul>
           </article>
 
-          <article class="exp-item">
-            <div class="exp-head">
+          <article class="timeline-row">
+            <div class="timeline-when">
+              <p class="timeline-date">Sept. 2025 to Jan. 2026</p>
+              <p class="timeline-loc">Remote</p>
+            </div>
+            <div class="timeline-what">
               <h3>Teamware Solutions (Amazon LMAQ)</h3>
-              <p class="exp-date">Sept. 2025 to Jan. 2026</p>
+              <p class="timeline-role">Catalog Specialist</p>
+              <ul>
+                <li>Managed and maintained product catalog data while ensuring compliance with Amazon standards.</li>
+                <li>Collaborated with cross-functional teams to resolve catalog and data-quality issues.</li>
+                <li>Utilized Excel and internal tools to analyze, update, and manage large datasets.</li>
+              </ul>
             </div>
-            <p class="exp-role">Catalog Specialist · Remote</p>
-            <ul class="exp-bullets">
-              <li>Managed and maintained product catalog data while ensuring compliance with Amazon standards.</li>
-              <li>Collaborated with cross-functional teams to resolve catalog and data-quality issues.</li>
-              <li>Utilized Excel and internal tools to analyze, update, and manage large datasets.</li>
-            </ul>
           </article>
 
-          <article class="exp-item">
-            <div class="exp-head">
-              <h3>Concentrix</h3>
-              <p class="exp-date">May 2024 to Sept. 2025</p>
+          <article class="timeline-row">
+            <div class="timeline-when">
+              <p class="timeline-date">May 2024 to Sept. 2025</p>
+              <p class="timeline-loc">Visakhapatnam</p>
             </div>
-            <p class="exp-role">Advisor - I · Visakhapatnam</p>
-            <ul class="exp-bullets">
-              <li>Handled and resolved 35+ customer queries daily through email support.</li>
-              <li>Maintained SLA targets and quality standards while ensuring timely issue resolution.</li>
-              <li>Worked with ticketing systems and Excel for reporting, tracking, and operational support.</li>
-            </ul>
+            <div class="timeline-what">
+              <h3>Concentrix</h3>
+              <p class="timeline-role">Advisor - I</p>
+              <ul>
+                <li>Handled and resolved 35+ customer queries daily through email support.</li>
+                <li>Maintained SLA targets and quality standards while ensuring timely issue resolution.</li>
+                <li>Worked with ticketing systems and Excel for reporting, tracking, and operational support.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
@@ -332,39 +293,38 @@
 
     <section class="skills" id="skills">
       <div class="container skills-grid">
-        <div class="skills-block">
+        <div>
           <h2>Skills</h2>
-          <div class="skill-groups">
-            <div class="skill-group">
+          <div class="info-list">
+            <div class="info-item">
               <h3>Infrastructure and cloud</h3>
               <p>Windows Server 2022, Linux, VMware vSphere, Hyper-V, AWS, Azure, Networking, Active Directory, Storage and Backup, PowerShell.</p>
             </div>
-            <div class="skill-group">
+            <div class="info-item">
               <h3>Programming and web</h3>
               <p>Python, C, Java, JavaScript, HTML, CSS, React, MySQL, Oracle PL/SQL.</p>
             </div>
-            <div class="skill-group">
+            <div class="info-item">
               <h3>Tools and operations</h3>
-              <p>Git, GitHub, Visual Studio Code, Excel, MS Word, ticketing systems, data-quality review.</p>
+              <p>Git, GitHub, Visual Studio Code, Excel, MS Word, ticketing systems.</p>
             </div>
           </div>
         </div>
 
-        <div class="education-block">
+        <div>
           <h2>Education</h2>
-          <div class="edu-rows">
-            <article class="edu-item">
-              <p class="edu-date">2021 to 2024</p>
+          <div class="info-list">
+            <div class="info-item">
+              <p class="info-date">2021 to 2024</p>
               <h3>Aditya Degree College, Andhra University</h3>
-              <p>Bachelor of Science in Computer Science (Statistics) · Visakhapatnam</p>
-              <p class="edu-coursework">Coursework: Computer Networks, Operating Systems, Database Management Systems, Programming Fundamentals.</p>
-            </article>
-
-            <article class="edu-item">
-              <p class="edu-date">2019 to 2021</p>
+              <p>Bachelor of Science in Computer Science (Statistics), Visakhapatnam.</p>
+              <p class="info-sub">Coursework: Computer Networks, Operating Systems, Database Management Systems, Programming Fundamentals.</p>
+            </div>
+            <div class="info-item">
+              <p class="info-date">2019 to 2021</p>
               <h3>Narayana Junior College</h3>
-              <p>Intermediate in Maths, Physics, and Chemistry</p>
-            </article>
+              <p>Intermediate in Maths, Physics, and Chemistry.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -374,9 +334,9 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-copy">
-            <h2>Start a conversation</h2>
+            <h2>Let's talk</h2>
             <p>
-              Reach out for cloud infrastructure roles, web development collaborations, or project inquiries.
+              Open to conversations about cloud infrastructure roles, web projects, and collaboration. Send a note using the form or email me directly.
             </p>
             <div class="contact-direct">
               <a href="mailto:kumarnaveen8901@gmail.com">kumarnaveen8901@gmail.com</a>
@@ -403,13 +363,13 @@
             </div>
             <div class="field">
               <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" rows="4" minlength="10" maxlength="2000" placeholder="Tell me about the opportunity or project" required></textarea>
+              <textarea id="contactMessage" name="message" rows="4" minlength="10" maxlength="2000" placeholder="Hi Naveen, I'd like to connect about..." required></textarea>
             </div>
             <div class="hp-field" aria-hidden="true">
               <label for="contactWebsite">Website</label>
               <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <button type="submit" class="btn-primary btn-inverse" id="submitBtn">Send message</button>
+            <button type="submit" class="btn-primary btn-gold" id="submitBtn">Send message</button>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -445,13 +405,13 @@
             <ul id="dialogHighlights"></ul>
           </div>
           <div>
-            <h3>Tools and technologies</h3>
+            <h3>Tools used</h3>
             <p id="dialogStack"></p>
           </div>
         </div>
         <div class="dialog-footer">
-          <a id="dialogLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Open live project</a>
-          <a id="dialogRepoLink" href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="text-action">Browse GitHub profile</a>
+          <a id="dialogLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Open live demo</a>
+          <a id="dialogRepoLink" href="https://github.com/Naveen0735" target="_blank" rel="noopener noreferrer" class="text-action">Browse GitHub</a>
         </div>
       </div>
     </div>
