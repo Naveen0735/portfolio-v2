@@ -221,7 +221,30 @@
 
         <article class="featured-project interactive-surface" data-category="cloud" data-project="cloud-lab">
           <div class="featured-media" data-open-project="cloud-lab" data-cursor="label" data-cursor-text="View" role="button" tabindex="0" aria-label="View details for Multi Cloud Infrastructure Lab">
-            <img src="assets/cloud-lab.jpg" alt="Architectural model of server blocks representing Multi Cloud Infrastructure Lab" loading="eager">
+            <div class="featured-zoom-layer">
+              <img src="assets/cloud-lab.jpg" alt="Architectural model of server blocks representing Multi Cloud Infrastructure Lab" loading="eager">
+              <svg class="cloud-flow-svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="dotGlow" x="-200%" y="-200%" width="500%" height="500%">
+                    <feGaussianBlur stdDeviation="3.8" result="blur"></feGaussianBlur>
+                    <feMerge>
+                      <feMergeNode in="blur"></feMergeNode>
+                      <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <g class="cloud-pulse" filter="url(#dotGlow)">
+                  <circle r="7.5" fill="rgba(247, 190, 22, 0.34)">
+                    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 460 494.5 L 659 494.5 L 659 430.5 L 792 430.5" keyPoints="0;1" keyTimes="0;1" calcMode="linear"></animateMotion>
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.6s" repeatCount="indefinite"></animate>
+                  </circle>
+                  <circle r="3.4" fill="#f7be16">
+                    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 460 494.5 L 659 494.5 L 659 430.5 L 792 430.5" keyPoints="0;1" keyTimes="0;1" calcMode="linear"></animateMotion>
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.6s" repeatCount="indefinite"></animate>
+                  </circle>
+                </g>
+              </svg>
+            </div>
           </div>
           <div class="featured-copy">
             <h3>Multi Cloud Infrastructure Lab</h3>

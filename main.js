@@ -280,6 +280,7 @@
     const ring = document.getElementById("cursorRing");
     const label = document.getElementById("cursorLabel");
     const heroGlow = document.getElementById("heroGlow");
+    const heroGrid = document.querySelector(".hero-grid-bg");
 
     if (ambient && dot && ring && label) {
       document.body.classList.add("has-custom-cursor");
@@ -302,6 +303,13 @@
             const yPct = Math.min(100, (my / window.innerHeight) * 100);
             heroGlow.style.setProperty("--gx", `${xPct}%`);
             heroGlow.style.setProperty("--gy", `${yPct}%`);
+          }
+
+          if (heroGrid) {
+            const ox = ((mx / window.innerWidth) - 0.5) * -18;
+            const oy = ((my / window.innerHeight) - 0.5) * -14;
+            heroGrid.style.setProperty("--grid-x", `${ox.toFixed(1)}px`);
+            heroGrid.style.setProperty("--grid-y", `${oy.toFixed(1)}px`);
           }
         },
         { passive: true }
@@ -417,7 +425,13 @@
       });
       items.forEach((el) => {
         const list = (el.dataset[itemAttr] || "").split(/\s+/);
-        el.hidden = value !== "all" && !list.includes(value);
+        const show = value === "all" || list.includes(value);
+        el.hidden = !show;
+        if (show && !reducedMotion) {
+          el.classList.remove("is-filtered-in");
+          void el.offsetWidth;
+          el.classList.add("is-filtered-in");
+        }
       });
       moveIndicator();
     };
@@ -752,10 +766,52 @@
     });
   }
 
-  /* Gentle scroll reveal */
-  const revealTargets = document.querySelectorAll(".project-card, .timeline-row, .skill-group-panel, .edu-card");
-  if (!reducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
-    revealTargets.forEach((el) => el.classList.add("reveal"));
+  /* Experience scroll-drawn yellow timeline & active job highlight */
+  const timeline = document.querySelector(".timeline");
+  const timelineRows = Array.from(document.querySelectorAll(".timeline-row"));
+  if (timeline && timelineRows.length > 0 && !reducedMotion) {
+    timeline.classList.add("has-rail");
+    const rail = document.createElement("div");
+    rail.className = "timeline-rail";
+    rail.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("div");
+    fill.className = "timeline-rail-fill";
+    rail.appendChild(fill);
+    timeline.prepend(rail);
+
+    let rafId = null;
+    const updateTimeline = () => {
+      rafId = null;
+      const rect = timeline.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.68;
+      const progress = Math.min(1, Math.max(0, (triggerY - rect.top) / Math.max(1, rect.height)));
+      fill.style.setProperty("--tl-progress", progress.toFixed(4));
+
+      timelineRows.forEach((row) => {
+        const r = row.getBoundingClientRect();
+        row.classList.toggle("is-active", r.top + 40 <= triggerY);
+      });
+    };
+
+    const scheduleTimeline = () => {
+      if (rafId === null) rafId = requestAnimationFrame(updateTimeline);
+    };
+
+    updateTimeline();
+    window.addEventListener("scroll", scheduleTimeline, { passive: true });
+    window.addEventListener("resize", scheduleTimeline);
+  }
+
+  /* Staggered scroll reveal (JS-only so all content stays visible if JS fails) */
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const groups = [
+      document.querySelectorAll("#about .about-grid > *, #projects .section-head, #experience h2, #skills .section-head, #education h2"),
+      document.querySelectorAll(".project-card"),
+      document.querySelectorAll(".timeline-row"),
+      document.querySelectorAll(".skill-group-panel"),
+      document.querySelectorAll(".edu-card"),
+    ];
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -767,6 +823,36 @@
       },
       { threshold: 0.08 }
     );
-    revealTargets.forEach((el) => observer.observe(el));
+
+    groups.forEach((nodeList) => {
+      nodeList.forEach((el, idx) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--stagger", `${Math.min(idx, 5) * 55}ms`);
+        observer.observe(el);
+      });
+    });
+
+    /* Individual skill chips ripple in cleanly per group */
+    const chipObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll(".skill-chip").forEach((chip) => {
+              chip.classList.add("is-visible");
+            });
+            chipObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".skill-group-panel").forEach((panel) => {
+      panel.querySelectorAll(".skill-chip").forEach((chip, idx) => {
+        chip.classList.add("reveal");
+        chip.style.setProperty("--stagger", `${Math.min(idx, 10) * 38}ms`);
+      });
+      chipObserver.observe(panel);
+    });
   }
 })();
