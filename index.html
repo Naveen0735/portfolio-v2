@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matta Naveen | Portfolio</title>
-  <meta name="description" content="Personal portfolio of Matta Naveen, Analyst Trainee in Multi-Cloud Infrastructure at Cognizant and web developer based in Visakhapatnam and Chennai.">
+  <meta name="description" content="Personal portfolio of Matta Naveen, from Visakhapatnam and currently working as an Analyst Trainee in Multi-Cloud Infrastructure at Cognizant in Hyderabad.">
   <meta name="author" content="Matta Naveen">
   <meta name="theme-color" content="#ffffff" id="themeColorMeta">
 
@@ -104,7 +104,7 @@
           <div class="hero-details">
             <p class="hero-role">Multi-Cloud Infrastructure Analyst Trainee and Web Developer</p>
             <p class="hero-bio">
-              Working at Cognizant in Chennai while building clean, reliable websites and virtualized cloud labs from my base in Visakhapatnam.
+              From Visakhapatnam, currently working at Cognizant in Hyderabad (previously Chennai from Feb. to June 2026), building dependable cloud labs and clean web projects.
             </p>
 
             <div class="hero-cta-row">
@@ -119,6 +119,47 @@
               <a href="mailto:kumarnaveen8901@gmail.com" class="social-link">Email</a>
             </div>
           </div>
+
+          <aside class="hero-console" aria-label="Interactive portfolio console and mini game">
+            <div class="console-chrome">
+              <span class="console-title">naveen@vizag:~$</span>
+              <div class="console-tabs" role="tablist" aria-label="Interactive modes">
+                <button type="button" role="tab" class="console-tab" id="consoleTabTerm" aria-selected="true" aria-controls="consolePanelTerm" data-console-tab="term">Terminal</button>
+                <button type="button" role="tab" class="console-tab" id="consoleTabRps" aria-selected="false" aria-controls="consolePanelRps" data-console-tab="rps">Play RPS</button>
+              </div>
+            </div>
+
+            <div class="console-panel" id="consolePanelTerm" role="tabpanel" aria-labelledby="consoleTabTerm">
+              <div class="console-output" id="consoleOutput" aria-live="polite"></div>
+              <form class="console-input-row" id="consoleForm" autocomplete="off">
+                <label for="consoleInput" class="sr-only">Enter a terminal command</label>
+                <span class="console-prompt" aria-hidden="true">&gt;</span>
+                <input type="text" id="consoleInput" maxlength="40" placeholder="Type help, whoami, journey, skills..." spellcheck="false">
+              </form>
+              <div class="console-quick" aria-label="Quick commands">
+                <button type="button" class="quick-cmd" data-cmd="whoami">whoami</button>
+                <button type="button" class="quick-cmd" data-cmd="journey">journey</button>
+                <button type="button" class="quick-cmd" data-cmd="skills">skills</button>
+                <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
+                <button type="button" class="quick-cmd" data-cmd="contact">contact</button>
+                <button type="button" class="quick-cmd" data-cmd="clear">clear</button>
+              </div>
+            </div>
+
+            <div class="console-panel rps-panel" id="consolePanelRps" role="tabpanel" aria-labelledby="consoleTabRps" hidden>
+              <p class="rps-intro">Quick round inspired by my browser game project. Pick your move:</p>
+              <div class="rps-choices">
+                <button type="button" class="rps-btn" data-move="rock">Rock</button>
+                <button type="button" class="rps-btn" data-move="paper">Paper</button>
+                <button type="button" class="rps-btn" data-move="scissors">Scissors</button>
+              </div>
+              <p class="rps-result" id="rpsResult" aria-live="polite">Ready when you are.</p>
+              <div class="rps-footer">
+                <p class="rps-score" id="rpsScore">Wins: 0  Losses: 0  Ties: 0</p>
+                <button type="button" class="rps-reset" id="rpsReset">Reset</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -129,12 +170,12 @@
           <h2>About</h2>
           <dl class="quick-facts">
             <div>
-              <dt>Based in</dt>
-              <dd>Visakhapatnam and Chennai</dd>
+              <dt>From</dt>
+              <dd>Visakhapatnam</dd>
             </div>
             <div>
-              <dt>Current role</dt>
-              <dd>Cognizant Technology Solutions</dd>
+              <dt>Working in</dt>
+              <dd>Hyderabad (Cognizant)</dd>
             </div>
             <div>
               <dt>Degree</dt>
@@ -301,7 +342,8 @@
           <article class="timeline-row">
             <div class="timeline-when">
               <p class="timeline-date">Feb. 2026 to Present</p>
-              <p class="timeline-loc">Chennai</p>
+              <p class="timeline-loc">Hyderabad (June 2026 to Present)</p>
+              <p class="timeline-loc">Chennai (Feb. to June 2026)</p>
             </div>
             <div class="timeline-what">
               <h3>Cognizant Technology Solutions</h3>

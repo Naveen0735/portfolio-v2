@@ -100,6 +100,179 @@
     });
   }
 
+  /* Interactive hero console (Terminal + Playable RPS, textContent only) */
+  const consoleTabs = Array.from(document.querySelectorAll("[data-console-tab]"));
+  const consolePanelTerm = document.getElementById("consolePanelTerm");
+  const consolePanelRps = document.getElementById("consolePanelRps");
+
+  if (consoleTabs.length > 0 && consolePanelTerm && consolePanelRps) {
+    const activateConsoleTab = (tab) => {
+      const target = tab.dataset.consoleTab;
+      consoleTabs.forEach((btn) => {
+        const selected = btn === tab;
+        btn.setAttribute("aria-selected", String(selected));
+      });
+      consolePanelTerm.hidden = target !== "term";
+      consolePanelRps.hidden = target !== "rps";
+    };
+    consoleTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateConsoleTab(tab));
+    });
+  }
+
+  const consoleOutput = document.getElementById("consoleOutput");
+  const consoleForm = document.getElementById("consoleForm");
+  const consoleInput = document.getElementById("consoleInput");
+
+  if (consoleOutput && consoleForm && consoleInput) {
+    const history = [];
+    let historyPos = -1;
+
+    const appendLine = (text, cls = "") => {
+      const p = document.createElement("p");
+      p.className = cls ? `term-line ${cls}` : "term-line";
+      p.textContent = text;
+      consoleOutput.appendChild(p);
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    };
+
+    const commands = {
+      help: [
+        "Commands: whoami, journey, skills, projects, education, contact, clear",
+        "Tip: click any command button below or switch to Play RPS.",
+      ],
+      whoami: [
+        "Matta Naveen",
+        "Native: Visakhapatnam",
+        "Current role: Analyst Trainee (Multi Cloud Infrastructure) at Cognizant",
+        "Working from: Hyderabad",
+      ],
+      journey: [
+        "Visakhapatnam -> Native hometown & B.Sc. (2021-2024)",
+        "Visakhapatnam -> Concentrix, Advisor - I (May 2024 - Sept. 2025)",
+        "Remote -> Teamware Solutions, Amazon LMAQ (Sept. 2025 - Jan. 2026)",
+        "Chennai -> Cognizant (Feb. 2026 - June 2026)",
+        "Hyderabad -> Cognizant (June 2026 - Present)",
+      ],
+      work: [
+        "Cognizant: Feb. 2026 - Present (Chennai -> Hyderabad)",
+        "Teamware Solutions (Amazon LMAQ): Sept. 2025 - Jan. 2026 (Remote)",
+        "Concentrix: May 2024 - Sept. 2025 (Visakhapatnam)",
+      ],
+      skills: [
+        "Infra & Cloud: Windows Server 2022, Linux, VMware vSphere, Hyper-V, AWS, Azure, Networking, Active Directory, Storage & Backup, PowerShell",
+        "Programming & Web: Python, C, Java, JavaScript, HTML, CSS, React, MySQL, Oracle PL/SQL",
+        "Tools & Ops: Git, GitHub, VS Code, Excel, MS Word, Ticketing systems",
+      ],
+      projects: [
+        "Multi Cloud Infrastructure Lab",
+        "YouTube Static Clone, Rock Paper Scissors, Landing Page",
+        "Calculator, Temperature Calculator, Facebook Clone, Portfolio v1",
+      ],
+      education: [
+        "B.Sc. in Computer Science (Statistics), Aditya Degree College, Andhra University (2021-2024)",
+        "Intermediate (MPC), Narayana Junior College (2019-2021)",
+      ],
+      contact: [
+        "Email: kumarnaveen8901@gmail.com",
+        "GitHub: github.com/Naveen0735",
+        "LinkedIn: linkedin.com/in/matta-naveen-4422a3262",
+      ],
+    };
+
+    const runCommand = (raw) => {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      history.unshift(cmd);
+      historyPos = -1;
+
+      if (cmd === "clear") {
+        consoleOutput.replaceChildren();
+        appendLine("Cleared. Type help to see commands.", "is-muted");
+        return;
+      }
+
+      appendLine(`$ ${cmd}`, "is-cmd");
+      if (commands[cmd]) {
+        commands[cmd].forEach((line) => appendLine(line));
+      } else {
+        appendLine(`Unknown command: ${cmd}. Try "help".`, "is-muted");
+      }
+    };
+
+    appendLine("Welcome! Try a command to explore my background:", "is-muted");
+    runCommand("whoami");
+
+    consoleForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      runCommand(consoleInput.value);
+      consoleInput.value = "";
+    });
+
+    consoleInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp" && history.length > 0) {
+        event.preventDefault();
+        historyPos = Math.min(history.length - 1, historyPos + 1);
+        consoleInput.value = history[historyPos];
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        historyPos = Math.max(-1, historyPos - 1);
+        consoleInput.value = historyPos === -1 ? "" : history[historyPos];
+      }
+    });
+
+    document.querySelectorAll("[data-cmd]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        runCommand(btn.dataset.cmd);
+        consoleInput.focus();
+      });
+    });
+  }
+
+  /* Playable Rock Paper Scissors mini-game */
+  const rpsButtons = Array.from(document.querySelectorAll("[data-move]"));
+  const rpsResult = document.getElementById("rpsResult");
+  const rpsScore = document.getElementById("rpsScore");
+  const rpsReset = document.getElementById("rpsReset");
+
+  if (rpsButtons.length > 0 && rpsResult && rpsScore && rpsReset) {
+    const score = { wins: 0, losses: 0, ties: 0 };
+    const moves = ["rock", "paper", "scissors"];
+    const beats = { rock: "scissors", paper: "rock", scissors: "paper" };
+
+    const updateScore = () => {
+      rpsScore.textContent = `Wins: ${score.wins}  Losses: ${score.losses}  Ties: ${score.ties}`;
+    };
+
+    rpsButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const player = btn.dataset.move;
+        const computer = moves[Math.floor(Math.random() * moves.length)];
+        let outcome = "";
+        if (player === computer) {
+          score.ties += 1;
+          outcome = `Tie! Both picked ${player}.`;
+        } else if (beats[player] === computer) {
+          score.wins += 1;
+          outcome = `You win! ${player} beats ${computer}.`;
+        } else {
+          score.losses += 1;
+          outcome = `You lose. ${computer} beats ${player}.`;
+        }
+        rpsResult.textContent = outcome;
+        updateScore();
+      });
+    });
+
+    rpsReset.addEventListener("click", () => {
+      score.wins = 0;
+      score.losses = 0;
+      score.ties = 0;
+      rpsResult.textContent = "Score reset. Pick your move!";
+      updateScore();
+    });
+  }
+
   /* Enhanced cursor glow, trailing ring, click ripple, magnetic pull, card tilt */
   if (finePointer && !reducedMotion) {
     const ambient = document.getElementById("cursorAmbient");
