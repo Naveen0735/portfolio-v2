@@ -2,20 +2,89 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-  /* Header scroll surface & mobile navigation */
-  const header = document.getElementById("siteHeader");
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileNav = document.getElementById("mobileNav");
+  /* Toast helper */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    requestAnimationFrame(() => toastEl.classList.add("is-shown"));
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove("is-shown");
+      window.setTimeout(() => {
+        toastEl.hidden = true;
+      }, 220);
+    }, 2000);
+  };
 
-  if (header) {
-    const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
-    };
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
+  /* Light / Dark theme toggle */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeColorMeta = document.getElementById("themeColorMeta");
+
+  const applyTheme = (theme, announce = false) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) {
+      const isDark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#0d101b" : "#ffffff");
+    }
+    if (announce) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
+      showToast(theme === "dark" ? "Dark mode enabled" : "Light mode enabled");
+    }
+  };
+
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    });
   }
 
+  /* Header scroll state, scroll progress, active nav link */
+  const header = document.getElementById("siteHeader");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+  const sections = navLinks
+    .map((link) => document.getElementById(link.dataset.navLink))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 20);
+
+    if (scrollProgress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    }
+
+    if (sections.length > 0) {
+      let currentId = "";
+      for (const sec of sections) {
+        if (y >= sec.offsetTop - 220) currentId = sec.id;
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-current", link.dataset.navLink === currentId);
+      });
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Mobile menu */
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileNav = document.getElementById("mobileNav");
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", () => {
       const expanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -27,6 +96,116 @@
       link.addEventListener("click", () => {
         menuToggle.setAttribute("aria-expanded", "false");
         mobileNav.hidden = true;
+      });
+    });
+  }
+
+  /* Reactive cursor, spotlight, portrait parallax, magnetic buttons, gentle card tilt */
+  if (finePointer && !reducedMotion) {
+    const dot = document.getElementById("cursorDot");
+    const ring = document.getElementById("cursorRing");
+    const label = document.getElementById("cursorLabel");
+    const heroGlow = document.getElementById("heroGlow");
+    const portraitStage = document.getElementById("portraitStage");
+
+    if (dot && ring && label) {
+      document.body.classList.add("has-custom-cursor");
+      let mx = -100;
+      let my = -100;
+      let rx = -100;
+      let ry = -100;
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          mx = event.clientX;
+          my = event.clientY;
+          dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+
+          if (heroGlow) {
+            const xPct = (mx / window.innerWidth) * 100;
+            const yPct = Math.min(100, (my / window.innerHeight) * 100);
+            heroGlow.style.setProperty("--gx", `${xPct}%`);
+            heroGlow.style.setProperty("--gy", `${yPct}%`);
+          }
+
+          if (portraitStage) {
+            const rect = portraitStage.getBoundingClientRect();
+            const dx = Math.max(-1, Math.min(1, (mx - (rect.left + rect.width / 2)) / 360));
+            const dy = Math.max(-1, Math.min(1, (my - (rect.top + rect.height / 2)) / 360));
+            portraitStage.style.setProperty("--px", `${(dx * 12).toFixed(2)}px`);
+            portraitStage.style.setProperty("--py", `${(dy * 12).toFixed(2)}px`);
+          }
+        },
+        { passive: true }
+      );
+
+      const animateRing = () => {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+        requestAnimationFrame(animateRing);
+      };
+      requestAnimationFrame(animateRing);
+
+      const interactiveSelector = "a, button, [role='button'], input, textarea, [data-cursor]";
+      document.addEventListener("pointerover", (event) => {
+        const target = event.target.closest(interactiveSelector);
+        if (!target) {
+          ring.classList.remove("is-active", "is-labeled");
+          label.textContent = "";
+          return;
+        }
+        const cue = target.dataset.cursorText;
+        if (cue) {
+          label.textContent = cue;
+          ring.classList.add("is-labeled");
+          ring.classList.remove("is-active");
+        } else {
+          label.textContent = "";
+          ring.classList.add("is-active");
+          ring.classList.remove("is-labeled");
+        }
+      });
+
+      document.addEventListener("pointerleave", () => {
+        ring.classList.remove("is-active", "is-labeled");
+      });
+    }
+
+    /* Magnetic pull on primary actions */
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (event) => {
+        const rect = el.getBoundingClientRect();
+        const x = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const y = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+        el.style.transform = `translate3d(${Math.max(-6, Math.min(6, x)).toFixed(2)}px, ${Math.max(-5, Math.min(5, y)).toFixed(2)}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    });
+
+    /* Spotlight & subtle tilt on cards */
+    document.querySelectorAll(".interactive-surface").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const lx = event.clientX - rect.left;
+        const ly = event.clientY - rect.top;
+        card.style.setProperty("--mx", `${lx.toFixed(1)}px`);
+        card.style.setProperty("--my", `${ly.toFixed(1)}px`);
+
+        if (card.classList.contains("tilt-card")) {
+          const rx = ((ly / rect.height) - 0.5) * -5;
+          const ry = ((lx / rect.width) - 0.5) * 5;
+          card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        }
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
       });
     });
   }
@@ -63,7 +242,18 @@
     window.addEventListener("resize", positionFilterIndicator);
   }
 
-  /* Project details dialog (DOM textContent only, zero raw HTML sinks) */
+  /* Project details dialog with Prev / Next keyboard navigation */
+  const projectOrder = [
+    "cloud-lab",
+    "youtube-clone",
+    "rock-paper-scissors",
+    "landing-page",
+    "calculator",
+    "temp-calculator",
+    "facebook-clone",
+    "portfolio-v1",
+  ];
+
   const projects = {
     "cloud-lab": {
       meta: "Multi-cloud infrastructure lab",
@@ -191,8 +381,12 @@
   };
 
   const dialog = document.getElementById("caseDialog");
+  let currentProjectIndex = 0;
+
   if (dialog) {
     const dialogClose = document.getElementById("dialogClose");
+    const dialogPrev = document.getElementById("dialogPrev");
+    const dialogNext = document.getElementById("dialogNext");
     const dialogMeta = document.getElementById("dialogMeta");
     const dialogTitle = document.getElementById("dialogTitle");
     const dialogLead = document.getElementById("dialogLead");
@@ -202,11 +396,12 @@
     const dialogLiveLink = document.getElementById("dialogLiveLink");
     const dialogRepoLink = document.getElementById("dialogRepoLink");
 
-    const openProject = (id) => {
+    const renderProject = (id) => {
       const item = projects[id];
       if (!item) return;
+      currentProjectIndex = projectOrder.indexOf(id);
 
-      dialogMeta.textContent = item.meta;
+      dialogMeta.textContent = `${item.meta} (${currentProjectIndex + 1} / ${projectOrder.length})`;
       dialogTitle.textContent = item.title;
       dialogLead.textContent = item.lead;
       dialogImage.src = item.image;
@@ -227,8 +422,16 @@
       } else {
         dialogLiveLink.hidden = true;
       }
+    };
 
-      dialog.showModal();
+    const openProject = (id) => {
+      renderProject(id);
+      if (!dialog.open) dialog.showModal();
+    };
+
+    const stepProject = (delta) => {
+      const nextIdx = (currentProjectIndex + delta + projectOrder.length) % projectOrder.length;
+      renderProject(projectOrder[nextIdx]);
     };
 
     document.querySelectorAll("[data-open-project]").forEach((el) => {
@@ -243,29 +446,28 @@
       }
     });
 
+    if (dialogPrev) dialogPrev.addEventListener("click", () => stepProject(-1));
+    if (dialogNext) dialogNext.addEventListener("click", () => stepProject(1));
     dialogClose.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") stepProject(-1);
+      if (event.key === "ArrowRight") stepProject(1);
+    });
   }
 
   /* Copy email action */
-  const copyStatus = document.getElementById("copyStatus");
   document.querySelectorAll("[data-copy]").forEach((button) => {
-    const original = button.textContent;
     button.addEventListener("click", async () => {
       const value = button.dataset.copy;
       try {
         await navigator.clipboard.writeText(value);
-        button.textContent = "Copied";
-        if (copyStatus) copyStatus.textContent = "Email address copied to clipboard.";
+        showToast("Email address copied");
       } catch {
-        button.textContent = value;
-        if (copyStatus) copyStatus.textContent = `Email address is ${value}.`;
+        showToast(value);
       }
-      window.setTimeout(() => {
-        button.textContent = original;
-      }, 1800);
     });
   });
 
@@ -335,7 +537,7 @@
   }
 
   /* Gentle scroll reveal */
-  const revealTargets = document.querySelectorAll(".project-card, .timeline-row, .info-item");
+  const revealTargets = document.querySelectorAll(".timeline-row, .info-item");
   if (!reducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
     revealTargets.forEach((el) => el.classList.add("reveal"));
     const observer = new IntersectionObserver(
@@ -347,7 +549,7 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.1 }
     );
     revealTargets.forEach((el) => observer.observe(el));
   }

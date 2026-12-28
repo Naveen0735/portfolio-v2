@@ -242,7 +242,7 @@ async function runTests() {
   // 12. Static hygiene, secret scan, and target=_blank rel checks
   await check("Static HTML/CSS/JS hygiene, asset integrity, and secret scan", async () => {
     const root = path.resolve(__dirname, "..");
-    const files = ["index.html", "privacy.html", "terms.html", "404.html", "styles.css", "main.js", "api/contact.js", "vercel.json"];
+    const files = ["index.html", "privacy.html", "terms.html", "404.html", "styles.css", "theme.js", "main.js", "api/contact.js", "vercel.json"];
     const secretPattern = /(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
 
     for (const file of files) {
