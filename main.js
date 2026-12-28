@@ -144,8 +144,8 @@
       whoami: [
         "Matta Naveen",
         "Native: Visakhapatnam",
-        "Current role: Analyst Trainee (Multi Cloud Infrastructure) at Cognizant",
-        "Working from: Hyderabad",
+        "Role: Multi-Cloud Infrastructure Analyst at Cognizant",
+        "Current focus: AWS cloud and its compute services",
       ],
       journey: [
         "Visakhapatnam -> Native hometown & B.Sc. (2021-2024)",
