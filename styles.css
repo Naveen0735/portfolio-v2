@@ -536,11 +536,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .hero-lower {
-  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
+  margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+  max-width: 64ch;
   animation: heroLift 700ms 120ms var(--ease) both;
 }
 
@@ -590,103 +587,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .social-link:focus-visible {
   color: var(--ink);
   border-bottom-color: var(--accent);
-}
-
-/* Interactive Hero Focus Emblem */
-.hero-emblem {
-  position: relative;
-  width: 100%;
-  min-height: 230px;
-  padding: 2rem;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: border-color 220ms var(--ease), transform 220ms var(--ease), background-color 280ms var(--ease);
-}
-
-.hero-emblem:hover {
-  border-color: var(--accent);
-}
-
-.emblem-ring {
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.emblem-mark {
-  position: relative;
-  z-index: 3;
-  display: inline-grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #14161f;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  transition: transform 260ms var(--ease);
-}
-
-.hero-emblem:hover .emblem-mark {
-  transform: rotate(-4deg) scale(1.04);
-}
-
-.emblem-focus {
-  position: relative;
-  z-index: 3;
-  margin-top: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  transition: opacity 200ms var(--ease);
-}
-
-.emblem-sub {
-  position: relative;
-  z-index: 3;
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
-  line-height: 1.5;
-  transition: opacity 200ms var(--ease);
-}
-
-.emblem-dots {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  gap: 0.45rem;
-  margin-top: 0.4rem;
-}
-
-.emblem-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  background: var(--border-strong);
-  transition: width 220ms var(--ease), background-color 220ms var(--ease);
-}
-
-.emblem-dot.is-active {
-  width: 24px;
-  background: var(--accent);
 }
 
 /* Buttons */
@@ -755,8 +655,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .skill-tab:active,
 .dialog-nav-btn:active,
 .dialog-close:active,
-.copy-email:active,
-.hero-emblem:active {
+.copy-email:active {
   transform: scale(0.96);
 }
 
@@ -1781,7 +1680,6 @@ section h2 {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero-lower,
   .about-grid,
   .featured-project,
   .timeline-row,

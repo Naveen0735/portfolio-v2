@@ -100,42 +100,6 @@
     });
   }
 
-  /* Interactive hero focus emblem */
-  const heroEmblem = document.getElementById("heroEmblem");
-  const emblemFocus = document.getElementById("emblemFocus");
-  const emblemSub = document.getElementById("emblemSub");
-  const emblemDots = Array.from(document.querySelectorAll(".emblem-dot"));
-  const focusSlides = [
-    {
-      title: "Multi-Cloud Infrastructure",
-      sub: "VMware vSphere, Hyper-V, Windows Server, AWS",
-    },
-    {
-      title: "Web Development",
-      sub: "HTML, CSS, JavaScript, React fundamentals",
-    },
-    {
-      title: "Operations and Data",
-      sub: "Excel reporting, catalog quality, SLA support",
-    },
-  ];
-  let slideIdx = 0;
-
-  if (heroEmblem && emblemFocus && emblemSub) {
-    heroEmblem.addEventListener("click", () => {
-      slideIdx = (slideIdx + 1) % focusSlides.length;
-      emblemFocus.style.opacity = "0";
-      emblemSub.style.opacity = "0";
-      window.setTimeout(() => {
-        emblemFocus.textContent = focusSlides[slideIdx].title;
-        emblemSub.textContent = focusSlides[slideIdx].sub;
-        emblemFocus.style.opacity = "1";
-        emblemSub.style.opacity = "1";
-      }, 150);
-      emblemDots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === slideIdx));
-    });
-  }
-
   /* Enhanced cursor glow, trailing ring, click ripple, magnetic pull, card tilt */
   if (finePointer && !reducedMotion) {
     const ambient = document.getElementById("cursorAmbient");
