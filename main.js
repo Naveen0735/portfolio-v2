@@ -658,19 +658,19 @@
       repoUrl: "https://github.com/Naveen0735",
     },
     "facebook-clone": {
-      meta: "UI clone",
-      title: "Facebook Clone",
+      meta: "Static UI study",
+      title: "Facebook Login Layout Study",
       lead:
-        "A static clone of the Facebook login screen created to sharpen layout accuracy, form spacing, and color contrast fundamentals.",
+        "A non-functional static HTML and CSS layout exercise created to sharpen two-column alignment, form spacing, and color contrast fundamentals. The live external link is intentionally omitted so it never imitates a live brand login screen or collects passwords.",
       image: "assets/facebook-clone.jpg",
-      alt: "Screenshot of Facebook login page clone",
+      alt: "Screenshot of static two-column login layout exercise",
       highlights: [
-        "Recreated the two-column brand introduction and login form card layout.",
-        "Focused on clean typography, button proportion, and alignment.",
+        "Practiced two-column layout alignment, spacing, and contrast in HTML and CSS.",
+        "Kept purely as a static visual study with no live login link or credential collection.",
       ],
       stack: "HTML, CSS.",
-      liveUrl: "https://facebook-clone-main.vercel.app/",
-      repoUrl: "https://github.com/Naveen0735",
+      liveUrl: "",
+      repoUrl: "",
     },
     "portfolio-v1": {
       meta: "Archive build",
@@ -791,6 +791,27 @@
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
   const submitBtn = document.getElementById("submitBtn");
+  const turnstileWidget = document.getElementById("turnstileWidget");
+  let turnstileToken = "";
+
+  /* Load Cloudflare Turnstile only when data-sitekey is configured */
+  if (turnstileWidget && turnstileWidget.dataset.sitekey) {
+    turnstileWidget.hidden = false;
+    window.onTurnstileSuccess = (token) => {
+      turnstileToken = String(token || "");
+    };
+    window.onTurnstileExpired = () => {
+      turnstileToken = "";
+    };
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+    turnstileWidget.classList.add("cf-turnstile");
+    turnstileWidget.setAttribute("data-callback", "onTurnstileSuccess");
+    turnstileWidget.setAttribute("data-expired-callback", "onTurnstileExpired");
+  }
 
   if (contactForm && formFeedback && submitBtn) {
     contactForm.addEventListener("submit", async (event) => {
@@ -824,11 +845,16 @@
       submitBtn.textContent = "Sending...";
       formFeedback.textContent = "";
 
+      const payload = { name, email, message, website };
+      if (turnstileToken) {
+        payload.turnstileToken = turnstileToken;
+      }
+
       try {
         const response = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, message, website }),
+          body: JSON.stringify(payload),
         });
 
         const data = await response.json().catch(() => ({}));
@@ -836,6 +862,10 @@
         if (response.ok) {
           formFeedback.textContent = data.message || "Message sent. Thank you for reaching out.";
           contactForm.reset();
+          turnstileToken = "";
+          if (window.turnstile && typeof window.turnstile.reset === "function") {
+            window.turnstile.reset();
+          }
         } else {
           formFeedback.classList.add("is-error");
           formFeedback.textContent =

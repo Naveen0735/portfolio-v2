@@ -1327,6 +1327,17 @@ section h2 {
   transition: border-color 180ms var(--ease);
 }
 
+.card-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-bottom: 1.5px solid transparent;
+}
+
+.turnstile-wrap {
+  min-height: 0;
+}
+
 .card-link:hover,
 .card-link:focus-visible {
   border-bottom-color: var(--accent-text);

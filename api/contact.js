@@ -4,19 +4,23 @@
  * Security controls:
  * - POST / OPTIONS only (405 on all other HTTP methods).
  * - Origin-locked CORS from ALLOWED_ORIGINS (no wildcard with credentials).
+ * - Sec-Fetch-Site cross-site rejection (403).
  * - Strict Content-Type (application/json) and payload size limit (16 KB).
- * - Per-IP sliding-window rate limiting (5 requests / 15 minutes).
- *   Note: In-memory limits reset per serverless instance. For high-traffic
- *   multi-region production deployments, replace with Upstash Redis / Vercel KV.
+ * - Strict JSON field whitelist (rejects unexpected keys such as to/bcc/cc).
+ * - Distributed rate limiting via optional Upstash Redis REST env vars, with
+ *   per-IP in-memory sliding-window fallback (5 requests / 15 minutes).
  * - Honeypot anti-bot field ("website").
+ * - Fail-closed Cloudflare Turnstile verification when TURNSTILE_SECRET_KEY is set.
  * - Server-side validation, control-character/CRLF stripping, and HTML escaping.
- * - Secrets (RESEND_API_KEY, CONTACT_TO_EMAIL, RESEND_FROM_EMAIL) read only
- *   from server environment variables and never returned or logged.
+ * - Recipient strictly fixed via CONTACT_TO_EMAIL; visitor cannot choose it.
+ * - Zero internal error leakage or secret logging.
  */
 
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_WINDOW_SEC = Math.floor(RATE_LIMIT_WINDOW_MS / 1000);
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const ALLOWED_KEYS = new Set(["name", "email", "message", "website", "turnstileToken"]);
 
 const ipBuckets = new Map();
 
@@ -30,7 +34,6 @@ function getAllowedOrigins() {
     return configured;
   }
 
-  // Fallback to Vercel deployment URL when provided by the platform.
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`];
   }
@@ -49,7 +52,11 @@ function setSecurityHeaders(res) {
 function applyCors(req, res) {
   const origin = req.headers.origin;
   if (!origin) {
-    return true; // Same-origin or non-browser request without Origin header.
+    const fetchSite = String(req.headers["sec-fetch-site"] || "").toLowerCase();
+    if (fetchSite === "cross-site") {
+      return false;
+    }
+    return true;
   }
 
   const normalizedOrigin = origin.replace(/\/$/, "");
@@ -75,7 +82,38 @@ function getClientIp(req) {
     : "unknown";
 }
 
-function checkRateLimit(ip, now = Date.now()) {
+async function checkUpstashRateLimit(ip) {
+  const baseUrl = (process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/$/, "");
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || "";
+  if (!baseUrl || !token) return null;
+
+  const key = `rl:contact:${ip}`;
+  const resp = await fetch(`${baseUrl}/pipeline`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify([
+      ["INCR", key],
+      ["EXPIRE", key, RATE_LIMIT_WINDOW_SEC, "NX"],
+      ["TTL", key],
+    ]),
+  });
+
+  if (!resp.ok) return null;
+  const data = await resp.json();
+  const count = Number(data && data[0] && data[0].result);
+  const ttl = Number(data && data[2] && data[2].result);
+  if (!Number.isFinite(count)) return null;
+
+  if (count > RATE_LIMIT_MAX_REQUESTS) {
+    return { allowed: false, retryAfterSec: Math.max(1, ttl > 0 ? ttl : RATE_LIMIT_WINDOW_SEC) };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function checkMemoryRateLimit(ip, now = Date.now()) {
   const existing = ipBuckets.get(ip) || [];
   const fresh = existing.filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS);
 
@@ -89,7 +127,6 @@ function checkRateLimit(ip, now = Date.now()) {
   fresh.push(now);
   ipBuckets.set(ip, fresh);
 
-  // Prevent unbounded memory growth on long-lived instances.
   if (ipBuckets.size > 2000) {
     for (const [key, timestamps] of ipBuckets.entries()) {
       const kept = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
@@ -99,6 +136,16 @@ function checkRateLimit(ip, now = Date.now()) {
   }
 
   return { allowed: true, retryAfterSec: 0 };
+}
+
+async function checkRateLimit(ip) {
+  try {
+    const distributed = await checkUpstashRateLimit(ip);
+    if (distributed) return distributed;
+  } catch {
+    // Fall back to in-memory limiter if distributed store is temporarily unreachable.
+  }
+  return checkMemoryRateLimit(ip);
 }
 
 function stripControlChars(value, { allowNewlines = false } = {}) {
@@ -120,14 +167,30 @@ function validatePayload(raw) {
     return { ok: false, error: "Invalid request payload." };
   }
 
+  // Strict field whitelist: reject unexpected keys (e.g. to, bcc, cc, recipient).
+  for (const key of Object.keys(raw)) {
+    if (!ALLOWED_KEYS.has(key)) {
+      return { ok: false, error: "Unexpected field in request payload." };
+    }
+  }
+
   // Honeypot field: real users never fill this hidden input.
   if (typeof raw.website === "string" && raw.website.trim().length > 0) {
     return { ok: true, isBot: true };
   }
 
+  if (typeof raw.name !== "string" || typeof raw.email !== "string" || typeof raw.message !== "string") {
+    return { ok: false, error: "Name, email, and message must be text." };
+  }
+
+  if (/[\r\n]/.test(raw.name) || /[\r\n]/.test(raw.email)) {
+    return { ok: false, error: "Invalid characters in name or email." };
+  }
+
   const name = stripControlChars(raw.name, { allowNewlines: false });
   const email = stripControlChars(raw.email, { allowNewlines: false }).toLowerCase();
   const message = stripControlChars(raw.message, { allowNewlines: true });
+  const turnstileToken = typeof raw.turnstileToken === "string" ? raw.turnstileToken.trim().slice(0, 2048) : "";
 
   if (name.length < 2 || name.length > 80) {
     return { ok: false, error: "Name must be between 2 and 80 characters." };
@@ -145,8 +208,38 @@ function validatePayload(raw) {
   return {
     ok: true,
     isBot: false,
-    data: { name, email, message },
+    data: { name, email, message, turnstileToken },
   };
+}
+
+async function verifyTurnstile(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    return { required: false, ok: true };
+  }
+
+  if (!token) {
+    return { required: true, ok: false };
+  }
+
+  const body = new URLSearchParams({
+    secret,
+    response: token,
+    remoteip: ip,
+  });
+
+  const resp = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+
+  if (!resp.ok) {
+    return { required: true, ok: false };
+  }
+
+  const data = await resp.json();
+  return { required: true, ok: Boolean(data && data.success) };
 }
 
 async function readJsonBody(req) {
@@ -215,7 +308,7 @@ async function sendViaResend({ name, email, message }) {
       from: fromEmail,
       to: [toEmail],
       reply_to: email,
-      subject: `Portfolio inquiry from ${name.replace(/[\r\n]/g, " ")}`,
+      subject: `Portfolio inquiry from ${name}`,
       html: `<p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     }),
@@ -259,7 +352,7 @@ async function handler(req, res) {
   }
 
   const ip = getClientIp(req);
-  const limit = checkRateLimit(ip);
+  const limit = await checkRateLimit(ip);
   if (!limit.allowed) {
     res.setHeader("Retry-After", String(limit.retryAfterSec));
     res.statusCode = 429;
@@ -284,6 +377,19 @@ async function handler(req, res) {
   if (validation.isBot) {
     res.statusCode = 202;
     res.end(JSON.stringify({ ok: true, message: "Thank you. Your message has been received." }));
+    return;
+  }
+
+  try {
+    const captcha = await verifyTurnstile(validation.data.turnstileToken, ip);
+    if (!captcha.ok) {
+      res.statusCode = 403;
+      res.end(JSON.stringify({ ok: false, error: "Verification failed. Please complete the security check and retry." }));
+      return;
+    }
+  } catch {
+    res.statusCode = 502;
+    res.end(JSON.stringify({ ok: false, error: "Verification service unavailable. Please try again later." }));
     return;
   }
 

@@ -239,8 +239,89 @@ async function runTests() {
     }
   });
 
-  // 12. Static hygiene, secret scan, and target=_blank rel checks
-  await check("Static HTML/CSS/JS hygiene, asset integrity, and secret scan", async () => {
+  // 12. Reject unexpected payload fields (prevents recipient tampering / mass assignment)
+  await check("Rejects unexpected JSON keys (to/bcc) with 400", async () => {
+    const res = await invokeHandler({
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: {
+        name: "Mallory",
+        email: "mallory@example.com",
+        message: "Trying to inject a custom recipient address.",
+        to: "victim@example.com",
+      },
+      ip: "198.51.100.60",
+    });
+    assert.equal(res.status, 400);
+    assert.match(res.json.error, /unexpected field/i);
+  });
+
+  // 13. Reject cross-site Sec-Fetch-Site when Origin header is omitted
+  await check("Rejects cross-site Sec-Fetch-Site with 403", async () => {
+    const res = await invokeHandler({
+      method: "POST",
+      headers: { "content-type": "application/json", "sec-fetch-site": "cross-site" },
+      body: {
+        name: "CrossSite",
+        email: "cross@example.com",
+        message: "Attempting a cross-site request without Origin.",
+      },
+      ip: "198.51.100.61",
+    });
+    assert.equal(res.status, 403);
+  });
+
+  // 14. Fail-closed Turnstile verification when TURNSTILE_SECRET_KEY is set
+  await check("Enforces Turnstile CAPTCHA when configured (403 missing, 200 valid)", async () => {
+    process.env.TURNSTILE_SECRET_KEY = "test_turnstile_secret";
+    process.env.RESEND_API_KEY = "re_test_dummy_key";
+    process.env.CONTACT_TO_EMAIL = "owner@example.com";
+    process.env.RESEND_FROM_EMAIL = "Portfolio <noreply@example.com>";
+
+    const originalFetch = global.fetch;
+    global.fetch = async (url) => {
+      if (String(url).includes("challenges.cloudflare.com")) {
+        return { ok: true, json: async () => ({ success: true }) };
+      }
+      return { ok: true };
+    };
+
+    try {
+      const missing = await invokeHandler({
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: {
+          name: "NoCaptcha",
+          email: "nocaptcha@example.com",
+          message: "Submitting without a Turnstile verification token.",
+        },
+        ip: "198.51.100.62",
+      });
+      assert.equal(missing.status, 403);
+
+      const valid = await invokeHandler({
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: {
+          name: "RealHuman",
+          email: "human@example.com",
+          message: "Submitting with a valid Turnstile token.",
+          turnstileToken: "mock-valid-token",
+        },
+        ip: "198.51.100.63",
+      });
+      assert.equal(valid.status, 200);
+    } finally {
+      global.fetch = originalFetch;
+      delete process.env.TURNSTILE_SECRET_KEY;
+      delete process.env.RESEND_API_KEY;
+      delete process.env.CONTACT_TO_EMAIL;
+      delete process.env.RESEND_FROM_EMAIL;
+    }
+  });
+
+  // 15. Static hygiene, secret scan, CSP report-only check, and removed live login demo check
+  await check("Static HTML/CSS/JS hygiene, headers, demo safety, and secret scan", async () => {
     const root = path.resolve(__dirname, "..");
     const files = ["index.html", "privacy.html", "terms.html", "404.html", "styles.css", "theme.js", "main.js", "api/contact.js", "vercel.json"];
     const secretPattern = /(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
@@ -248,13 +329,13 @@ async function runTests() {
     for (const file of files) {
       const content = fs.readFileSync(path.join(root, file), "utf8");
       assert.ok(!secretPattern.test(content), `Potential secret found in ${file}`);
+      assert.ok(!/(NEXT_PUBLIC_|VITE_)/.test(content), `Public env prefix found in ${file}`);
+      assert.ok(!/console\.(log|debug|warn|error)\(/.test(content), `console.* call found in ${file}`);
       if (file.endsWith(".html")) {
-        // Every target="_blank" link must include rel="noopener noreferrer"
         const blankLinks = [...content.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)].map((m) => m[0]);
         for (const tag of blankLinks) {
           assert.ok(/rel="noopener noreferrer"/i.test(tag), `Missing rel="noopener noreferrer" in ${file}: ${tag}`);
         }
-        // No inline onclick/onerror handlers or raw script bodies
         assert.ok(!/\son(click|error|load|submit)=/i.test(content), `Inline event handler in ${file}`);
       }
       if (file.endsWith(".js") && !file.startsWith("api/")) {
@@ -266,7 +347,11 @@ async function runTests() {
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
     const js = fs.readFileSync(path.join(root, "main.js"), "utf8");
     const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+    const vercelCfg = fs.readFileSync(path.join(root, "vercel.json"), "utf8");
 
+    assert.ok(!html.includes("facebook-clone-main.vercel.app"), "Live Facebook login clone URL must be removed from index.html");
+    assert.ok(!js.includes("facebook-clone-main.vercel.app"), "Live Facebook login clone URL must be removed from main.js");
+    assert.ok(vercelCfg.includes("Content-Security-Policy-Report-Only"), "Report-Only CSP staging header must exist");
     assert.ok(!/transition\s*:\s*all\b/.test(css), "Avoid transition: all in styles.css");
     assert.ok(!html.includes("\u2014") && !js.includes("\u2014"), "No em-dashes in copy");
 
