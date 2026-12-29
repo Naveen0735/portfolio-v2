@@ -46,9 +46,51 @@
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
 
   if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
+    themeToggle.addEventListener("click", (event) => {
       const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark", true);
+      const next = current === "dark" ? "light" : "dark";
+
+      if (reducedMotion) {
+        applyTheme(next, true);
+        return;
+      }
+
+      /* Compute circular reveal origin at the center of the toggle button */
+      const rect = themeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      if (typeof document.startViewTransition === "function") {
+        const transition = document.startViewTransition(() => {
+          applyTheme(next, true);
+        });
+
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${maxRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 780,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        }).catch(() => {});
+      } else {
+        document.documentElement.classList.add("is-theme-transitioning");
+        applyTheme(next, true);
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("is-theme-transitioning");
+        }, 720);
+      }
     });
   }
 
@@ -508,7 +550,7 @@
       meta: "Web app",
       title: "WhatIfIPO",
       lead:
-        "Shows what an investment in an Indian IPO would be worth. IPO details come from Chittorgarh and prices from Yahoo Finance, with a stored backup. Not financial advice.",
+        "Shows what an investment in an Indian IPO would be worth. Built using AI-assisted vibe coding. IPO details come from Chittorgarh and prices from Yahoo Finance, with a stored backup. Not financial advice.",
       image: "assets/whatifipo.jpg",
       alt: "Screenshot of WhatIfIPO Indian IPO investment calculator homepage",
       highlights: [
