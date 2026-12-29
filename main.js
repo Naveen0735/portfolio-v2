@@ -166,6 +166,7 @@
       ],
       projects: [
         "Multi Cloud Infrastructure Lab",
+        "WhatIfIPO, Streevastras",
         "YouTube Static Clone, Rock Paper Scissors, Landing Page",
         "Calculator, Temperature Calculator, Facebook Clone, Portfolio v1",
       ],
@@ -475,6 +476,8 @@
   /* Project details dialog with Prev / Next keyboard navigation */
   const projectOrder = [
     "cloud-lab",
+    "whatifipo",
+    "streevastras",
     "youtube-clone",
     "rock-paper-scissors",
     "landing-page",
@@ -500,6 +503,40 @@
       stack: "VMware vSphere, Hyper-V, Windows Server 2022, Linux, AWS, Azure, Networking, Active Directory, PowerShell, Python.",
       liveUrl: "",
       repoUrl: "https://github.com/Naveen0735",
+    },
+    whatifipo: {
+      meta: "Web app",
+      title: "WhatIfIPO",
+      lead:
+        "Shows what an investment in an Indian IPO would be worth. IPO details come from Chittorgarh and prices from Yahoo Finance, with a stored backup. Not financial advice.",
+      image: "assets/whatifipo.jpg",
+      alt: "Screenshot of WhatIfIPO Indian IPO investment calculator homepage",
+      highlights: [
+        "Pick an IPO and enter an investment amount.",
+        "Compare invested, listing, and current value in a chart.",
+        "Download the result as an image.",
+        "Browse all and upcoming IPOs.",
+      ],
+      stack: "React, Vite, Tailwind CSS, TanStack Query, Recharts, Vercel functions.",
+      liveUrl: "https://whatifipo.vercel.app",
+      repoUrl: "https://github.com/Naveen0735/WhatifIPO",
+      repoLabel: "View source code",
+    },
+    streevastras: {
+      meta: "Web app",
+      title: "Streevastras",
+      lead:
+        "Website for a ladies clothing store, made for a local brand vendor. Built using AI-assisted vibe coding.",
+      image: "assets/streevastras.jpg",
+      alt: "Screenshot of Streevastras ladies clothing boutique storefront",
+      highlights: [
+        "Storefront navigation across Home, Shop All, Kurta Sets, Sarees, and Dupattas.",
+        "Shopping bag and checkout flow.",
+        "Login and admin routes.",
+      ],
+      stack: "Next.js, React, TypeScript, Tailwind CSS, Supabase.",
+      liveUrl: "https://streevastras.vercel.app/",
+      repoUrl: "",
     },
     "youtube-clone": {
       meta: "UI clone",
@@ -637,7 +674,14 @@
       dialogImage.src = item.image;
       dialogImage.alt = item.alt;
       dialogStack.textContent = item.stack;
-      dialogRepoLink.href = item.repoUrl;
+
+      if (item.repoUrl) {
+        dialogRepoLink.hidden = false;
+        dialogRepoLink.href = item.repoUrl;
+        dialogRepoLink.textContent = item.repoLabel || "Browse GitHub";
+      } else {
+        dialogRepoLink.hidden = true;
+      }
 
       dialogHighlights.replaceChildren();
       item.highlights.forEach((line) => {
