@@ -208,9 +208,9 @@
       ],
       projects: [
         "Multi Cloud Infrastructure Lab",
-        "WhatIfIPO, Streevastras",
+        "RepoFinder, WhatIfIPO, Streevastras",
         "YouTube Static Clone, Rock Paper Scissors, Landing Page",
-        "Calculator, Temperature Calculator, Facebook Clone, Portfolio v1",
+        "Calculator, Temperature Calculator, Facebook Login Layout Study, Portfolio v1",
       ],
       education: [
         "B.Sc. in Computer Science (Statistics), Aditya Degree College, Andhra University (2021-2024)",
@@ -518,6 +518,7 @@
   /* Project details dialog with Prev / Next keyboard navigation */
   const projectOrder = [
     "cloud-lab",
+    "repofinder",
     "whatifipo",
     "streevastras",
     "youtube-clone",
@@ -545,6 +546,24 @@
       stack: "VMware vSphere, Hyper-V, Windows Server 2022, Linux, AWS, Azure, Networking, Active Directory, PowerShell, Python.",
       liveUrl: "",
       repoUrl: "https://github.com/Naveen0735",
+    },
+    repofinder: {
+      meta: "Web app",
+      title: "RepoFinder",
+      lead:
+        "Paste any public website URL to inspect page metadata, run multi-strategy GitHub searches, and surface possible matching repositories with neutral reasons, confidence scores, and license badges. Built using AI-assisted vibe coding.",
+      image: "assets/repofinder.jpg",
+      alt: "Screenshot of RepoFinder tool for finding public GitHub repositories related to a website",
+      highlights: [
+        "Helps find public GitHub repositories that may relate to a website.",
+        "Respects robots.txt and SSRF guards while extracting public metadata signals.",
+        "Uses the official GitHub API with optional keyword hints to score possible matches.",
+        "Results are always framed as possible matches, never claims of ownership or copying.",
+      ],
+      stack: "HTML, CSS, JavaScript, Node.js (ES modules), official GitHub API, Vercel functions.",
+      liveUrl: "https://repofinder-murex.vercel.app/",
+      repoUrl: "https://github.com/Naveen0735/Repofinder",
+      repoLabel: "View source code",
     },
     whatifipo: {
       meta: "Web app",
